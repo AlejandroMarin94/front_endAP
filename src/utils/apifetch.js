@@ -23,9 +23,7 @@ export async function getUsers(){
       return userList
 } catch {
   console.log(error)
-}
-
-}
+}}
 
 export async function getData(email, pass) {
   try {
