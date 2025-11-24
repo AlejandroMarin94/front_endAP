@@ -1,4 +1,4 @@
-import { seeDetails } from "./seeDetails"
+import { seeDetails } from "../utils/seeDetails"
 
 export function createUserList(users){
 const userMain = document.createElement("div")
