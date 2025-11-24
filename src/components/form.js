@@ -2,12 +2,14 @@ import { moveanimation } from "../utils/movieAnimation";
 
 export function formulario(container) {
   const cardLogin = document.createElement("div");
-  cardLogin.className = "login-card";
+  cardLogin.setAttribute("id","login-card");
+  cardLogin.className = "login-card visible";
 
   const divImg = document.createElement("div");
   divImg.className = "divImg";
 
   const img = document.createElement("img");
+  img.setAttribute("id", "dinoImg");
   img.setAttribute("src", "/dinosaurio_google.png");
   img.setAttribute("alt", "Dinosaurio en movimiento");
   img.className = "login-image";

@@ -4,7 +4,7 @@ import { showData } from "./showData.js";
 
 export async function getData(email, pass) {
   try {
-    const urlQuery = `http://localhost:3000/query?idUser=${email}&dataSend=${pass}`;
+    //const urlQuery = `http://localhost:3000/query?idUser=${email}&dataSend=${pass}`;
     const url = "http://localhost:3000/login";
     const options = {
       method: "POST",
@@ -27,3 +27,4 @@ export async function getData(email, pass) {
     
   }
 }
+
