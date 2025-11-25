@@ -1,9 +1,24 @@
 import { getData } from "./apifetch.js";
 
+export function seeDetails(userDiv){
 
-
-
-
+  userDiv.addEventListener("click", ()=>{
+      const main = document.querySelector("#main")
+      const userMain = document.querySelector("#userMain")
+      if (userDiv.className === "mainInfo"){
+          userDiv.className="detailInfo"
+          userMain.className="hidden"
+          main.appendChild(userDiv)
+      } else if (userDiv.className === "detailInfo"){
+          userDiv.className="mainInfo"
+          userMain.className="userMain"
+          main.removeChild(userDiv)
+          //Esto funciona pero recoloca los usuarios al final de la lista
+          userMain.appendChild(userDiv)
+      }
+})
+}
+/*
 export function loginInputs(formulario){
   formulario.addEventListener("submit",(e)=>{
     e.preventDefault();
@@ -21,4 +36,4 @@ export function loginInputs(formulario){
      getData(email, pass);
 
   })
-}
+}*/

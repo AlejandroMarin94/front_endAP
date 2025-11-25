@@ -1,4 +1,4 @@
-import { seeDetails } from "../utils/seeDetails"
+import { seeDetails } from "../utils/addEventListener";
 
 export function createUserList(users){
 const userMain = document.createElement("div")

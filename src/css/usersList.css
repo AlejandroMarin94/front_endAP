@@ -1,0 +1,9 @@
+.userMain{
+    display: flex;
+    flex-direction: column;
+}
+
+.mainInfo {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+}

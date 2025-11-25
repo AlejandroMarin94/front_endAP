@@ -1,5 +1,5 @@
 import { createUserList } from "../components/userLists.js";
-import { showData } from "./showData.js";
+//import { showData } from "./showData.js";
 
 export async function getUsers(){
  try { const url = "http://localhost:3000/users"
@@ -8,23 +8,16 @@ export async function getUsers(){
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({
-      name,
-      age,
-      email,
-      pass,
-      role
-      })
     };     
       const res = await fetch(url, options) 
       if (!res.ok) throw new Error ("Fallo al recibir la petición")
       const usuarios = await res.json();
-      const userList = createUserList(usuarios)
+      const userList = createUserList(usuarios.data)
       return userList
 } catch {
   console.log(error)
 }}
-
+/*
 export async function getData(email, pass) {
   try {
     const urlQuery = `http://localhost:3000/query?idUser=${email}&dataSend=${pass}`;
@@ -49,4 +42,4 @@ export async function getData(email, pass) {
     console.log(error);
     
   }
-}
+}*/
