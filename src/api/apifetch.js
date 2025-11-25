@@ -1,4 +1,4 @@
-import { showData } from "./showData.js";
+import { showData } from "../utils/showData.js";
 
 
 

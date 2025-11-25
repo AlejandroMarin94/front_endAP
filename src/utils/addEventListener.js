@@ -1,4 +1,4 @@
-import { getData } from "./apifetch.js";
+import { getData } from "../api/apifetch.js";
 
 
 

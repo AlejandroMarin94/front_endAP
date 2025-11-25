@@ -9,8 +9,6 @@ body {
 
 #app {
 
-
-
   max-width: 1280px;
   margin: 0 auto;
   padding: 2rem;
@@ -22,7 +20,6 @@ body {
   display: flex;
   flex-direction: column;
   border-radius: 20px;
-
 }
 
 
@@ -72,6 +69,10 @@ button {
   margin-bottom: 1rem;
 }
 
+
+
+/* IMAGEN DEL DINOSAURIO CON EL MOVIMIENTO SALIENDO DE LA CAR DEL LOGIN */
+
 @keyframes moverDino {
   0% {
     transform: translateX(0);
@@ -87,6 +88,7 @@ button {
   animation-iteration-count: 1;
 }
 
+/* IMAGEN DEL DINOSAURIO ENTRANDO AL PANEL ADMIN PARA MOSTRAR LOS USUARIOS*/
 @keyframes entrarDesdeIzquierda {
   0% {
     transform: translateX(-300px);
@@ -111,9 +113,8 @@ button {
 .visible {
   display: flex;
 }
-
+/* PARA QUE EL DINOSAURIO SE COLOQUE EN MEDIO DE LA PANTALLA ARRIBA */
 .animacion-entrada {
-
 
   position: absolute;
   top: 0;

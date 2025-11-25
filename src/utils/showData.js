@@ -17,6 +17,7 @@ export function showData(data) {
       setTimeout(() => {
         loginCard.classList.remove("visible");
         loginCard.classList.add("hidden");
+        responseContainer.textContent = ""
 
         moveAnimationEntrada(imgMove);
       }, 1500);
