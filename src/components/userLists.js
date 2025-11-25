@@ -1,6 +1,8 @@
-import { seeDetails } from "../utils/addEventListener";
+import { seeDetails } from "../utils/seeDetails";
 
 export function createUserList(users){
+console.log(users)
+console.log("arriba")
 const userMain = document.createElement("div")
 userMain.className="userMain"
 userMain.setAttribute("id", "userMain")

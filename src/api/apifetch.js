@@ -1,6 +1,3 @@
-import { createUserList } from "../components/userLists.js";
-//import { showData } from "./showData.js";
-
 export async function getUsers(){
  try { const url = "http://localhost:3000/users"
   const options = {
@@ -11,12 +8,13 @@ export async function getUsers(){
     };     
       const res = await fetch(url, options) 
       if (!res.ok) throw new Error ("Fallo al recibir la petición")
-      const usuarios = await res.json();
-      const userList = createUserList(usuarios.data)
-      return userList
-} catch {
+      const users = await res.json();
+      return users;
+} catch (error) {
   console.log(error)
 }}
+
+
 /*
 export async function getData(email, pass) {
   try {
