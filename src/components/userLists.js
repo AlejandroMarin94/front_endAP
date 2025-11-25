@@ -1,11 +1,10 @@
 import { seeDetails } from "../utils/seeDetails";
 
 export function createUserList(users){
-console.log(users)
-console.log("arriba")
+
 const userMain = document.createElement("div")
-userMain.className="userMain"
-userMain.setAttribute("id", "userMain")
+userMain.className="userListMain"
+userMain.setAttribute("id", "userListMain")
 
 //Debe haber una mejor manera de implementar esto
 const nombres = document.createElement("p")
@@ -22,7 +21,7 @@ contraseñas.textContent = "Contraseña"
 contraseñas.className = "Contraseña"
 
 const mainInfoDiv = document.createElement("div")
-mainInfoDiv.className="mainInfo"
+mainInfoDiv.className="userListDiv"
 
 mainInfoDiv.appendChild(nombres)
 mainInfoDiv.appendChild(edad)
@@ -30,7 +29,7 @@ mainInfoDiv.appendChild(emails)
 mainInfoDiv.appendChild(contraseñas)
 userMain.appendChild(mainInfoDiv)
 //
-
+users.forEach
 //Esto recorre todos los usuarios y los añade a un grid
 users.forEach(u => {
   const nombreInfo = document.createElement("p")
@@ -42,12 +41,13 @@ users.forEach(u => {
   const passwordInfo = document.createElement("p")
   passwordInfo.textContent=u.pass
   const infoDiv = document.createElement("div")
-  infoDiv.className="mainInfo"
+  infoDiv.className="userListDiv"
 
   infoDiv.appendChild(nombreInfo)
   infoDiv.appendChild(edadInfo)
   infoDiv.appendChild(emailInfo)
   infoDiv.appendChild(passwordInfo)
+
   userMain.appendChild(infoDiv)
 
   seeDetails(infoDiv)

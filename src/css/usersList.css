@@ -1,9 +1,23 @@
-.userMain{
-    display: flex;
-    flex-direction: column;
+.userListMain{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.userListDiv{
+  background-color: lightgrey;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  justify-items: center;
 }
 
-.mainInfo {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
+.detailInfo{
+  background-color: lightcyan;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  justify-items: center;
+  padding: 30px;
+}
+
+.hidden{
+  display: none;
 }

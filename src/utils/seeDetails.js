@@ -1,16 +1,16 @@
 export function seeDetails(userDiv){
 
   userDiv.addEventListener("click", ()=>{
-      const main = document.querySelector("#main")
-      const userMain = document.querySelector("#userMain")
-      if (userDiv.className === "mainInfo"){
+      const userList = document.querySelector("#userListDivMain")
+      const userMain = document.querySelector("#userListSecond")
+      if (userDiv.className === "userListDiv"){
           userDiv.className="detailInfo"
           userMain.className="hidden"
-          main.appendChild(userDiv)
+          userList.appendChild(userDiv)
       } else if (userDiv.className === "detailInfo"){
-          userDiv.className="mainInfo"
-          userMain.className="userMain"
-          main.removeChild(userDiv)
+          userDiv.className="userListDiv"
+          userMain.className="userListMain"
+          userList.removeChild(userDiv)
           //Esto funciona pero recoloca los usuarios al final de la lista
           userMain.appendChild(userDiv)
       }

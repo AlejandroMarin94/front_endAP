@@ -8,14 +8,8 @@ export async function getUsers(){
     };     
       const res = await fetch(url, options) 
       if (!res.ok) throw new Error ("Fallo al recibir la petición")
-      if (!res) throw new Error ("Petición sin terminar")
       const users = await res.json();
-      if (Array.isArray(users)){
-        console.log("es un array")
-        return users;
-      } else {
-        console.log("no es array")
-      }
+      return users
 } catch (error) {
   console.log(error)
 }}
