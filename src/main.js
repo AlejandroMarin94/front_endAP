@@ -17,7 +17,7 @@ console.log("FORMULARIO ENCONTRADO", form);
 // DAMOS VALORES A LOS INPUTS, E INTRODUCIMOS LA FUNCION GETDATA (PETICION FETCH)
 loginInputs(form);*/
 
-const userList = getUsers()
+const userList = await getUsers()
 const showUserList = createUserList(userList)
 anchorElement.appendChild(showUserList)
 
