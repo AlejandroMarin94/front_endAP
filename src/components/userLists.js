@@ -22,6 +22,7 @@ contraseñas.className = "Contraseña"
 
 const mainInfoDiv = document.createElement("div")
 mainInfoDiv.className="userListDiv"
+mainInfoDiv.setAttribute("id", "userListDiv")
 
 mainInfoDiv.appendChild(nombres)
 mainInfoDiv.appendChild(edad)
@@ -42,6 +43,7 @@ users.forEach(u => {
   passwordInfo.textContent=u.pass
   const infoDiv = document.createElement("div")
   infoDiv.className="userListDiv"
+  infoDiv.setAttribute("id", "userListDiv")
 
   infoDiv.appendChild(nombreInfo)
   infoDiv.appendChild(edadInfo)

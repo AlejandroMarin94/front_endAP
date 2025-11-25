@@ -7,6 +7,7 @@ const anchorElement = document.querySelector("#app");
 
 const userListDiv = document.createElement("div")
 userListDiv.setAttribute("id", "userListDivMain")
+userListDiv.className="main"
 
 const userList = await getUsers()
 const showUserList = createUserList(userList)
