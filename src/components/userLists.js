@@ -26,6 +26,8 @@ mainInfoDiv.appendChild(edad)
 mainInfoDiv.appendChild(emails)
 userMain.appendChild(mainInfoDiv)
 
+console.log(mainInfoDiv)
+console.log(users)
 //Esto recorre todos los usuarios y los añade a un grid
 users.forEach(u => {
   const nombreInfo = document.createElement("p") //Nombres

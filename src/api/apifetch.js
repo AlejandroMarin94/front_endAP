@@ -1,5 +1,5 @@
 export async function getUsers(){
- try { const url = "http://localhost:3000/users"
+ try { const url = "http://localhost:3000/api/users/"
   const options = {
       method: "GET",
       headers: {
@@ -9,7 +9,7 @@ export async function getUsers(){
       const res = await fetch(url, options) 
       if (!res.ok) throw new Error ("Fallo al recibir la petición")
       const users = await res.json();
-      return users
+      return users.data
 } catch (error) {
   console.log(error)
 }}
