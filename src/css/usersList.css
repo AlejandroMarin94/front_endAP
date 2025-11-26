@@ -12,17 +12,40 @@
   flex-direction: column;
   justify-content: center;
 }
+
 .userListDiv{
-  background-color: lightgrey;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   justify-items: center;
+  padding: 10px;
+  gap: 10px
+}
+
+.listElement{
+  display: flex;
+  flex-direction: column;
+  border: 1px solid black;
+  padding: 30px;
+  background-color: lightgrey;
+  height: 75px;
+  width: 200px;
+  justify-content: center;
+  align-items: center;
+  font-size: 18px;
+}
+
+.listElement::hover{
+  cursor: pointer;
+}
+
+.referenceElement{
+  
 }
 
 .detailInfo{
   background-color: lightcyan;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   justify-items: center;
   padding: 30px;
 }

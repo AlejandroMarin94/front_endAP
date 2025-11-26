@@ -9,16 +9,13 @@ userMain.setAttribute("id", "userListMain")
 //Debe haber una mejor manera de implementar esto
 const nombres = document.createElement("p")
 nombres.textContent = "Nombre"
-nombres.className="Nombre"
+nombres.className="referenceElement"
 const edad = document.createElement("p")
 edad.textContent = "Edad"
-edad.className = "Edad"
+edad.className = "referenceElement"
 const emails = document.createElement("p")
 emails.textContent = "Correos Electrónico"
-emails.className = "CorreosElectronico"
-const contraseñas = document.createElement("p")
-contraseñas.textContent = "Contraseña"
-contraseñas.className = "Contraseña"
+emails.className = "referenceElement"
 
 const mainInfoDiv = document.createElement("div")
 mainInfoDiv.className="userListDiv"
@@ -27,7 +24,6 @@ mainInfoDiv.setAttribute("id", "userListDiv")
 mainInfoDiv.appendChild(nombres)
 mainInfoDiv.appendChild(edad)
 mainInfoDiv.appendChild(emails)
-mainInfoDiv.appendChild(contraseñas)
 userMain.appendChild(mainInfoDiv)
 //
 users.forEach
@@ -35,12 +31,13 @@ users.forEach
 users.forEach(u => {
   const nombreInfo = document.createElement("p")
   nombreInfo.textContent=u.name
+  nombreInfo.className="listElement"
   const edadInfo = document.createElement("p")
   edadInfo.textContent=u.age
+  edadInfo.className="listElement"
   const emailInfo = document.createElement("p")
   emailInfo.textContent=u.email
-  const passwordInfo = document.createElement("p")
-  passwordInfo.textContent=u.pass
+  emailInfo.className="listElement"
   const infoDiv = document.createElement("div")
   infoDiv.className="userListDiv"
   infoDiv.setAttribute("id", "userListDiv")
@@ -48,7 +45,6 @@ users.forEach(u => {
   infoDiv.appendChild(nombreInfo)
   infoDiv.appendChild(edadInfo)
   infoDiv.appendChild(emailInfo)
-  infoDiv.appendChild(passwordInfo)
 
   userMain.appendChild(infoDiv)
 
