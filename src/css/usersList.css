@@ -1,3 +1,4 @@
+/*Muy feo, aplica a todo*/
 .main{
     position: absolute;
     top: 50%;
@@ -6,8 +7,13 @@
     height: 90vh;
     transform: translate(-50%, -50%);
 }
+.dinoDiv{
+  height: 400px;
+}
 
+/*Contiene el grid*/
 .userListMain{
+  background-color: #ffe4e1;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -15,6 +21,7 @@
   margin: 10px;
 }
 
+/*Grio en sí*/
 .userListDiv{
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -24,6 +31,21 @@
   margin: 10px;
 }
 
+/*nombre, edad y correo electronico*/
+.referenceElement{
+  display: flex;
+  flex-direction: column;
+  border: 1px solid black;
+  padding: 30px;
+  background-color: lightgrey;
+  height: 75px;
+  width: 200px;
+  font-size: 30px;
+  justify-content: center;
+  align-items: center;
+}
+
+/*Datos de los usuarios*/
 .listElement{
   display: flex;
   flex-direction: column;
@@ -40,23 +62,12 @@
 .listElement:hover{
   cursor: pointer;
   padding: 40px;
+  width: 220px;
   margin: 0px;
   font-size: 22px;
 }
 
-.referenceElement{
-  display: flex;
-  flex-direction: column;
-  border: 1px solid black;
-  padding: 30px;
-  background-color: lightgrey;
-  height: 75px;
-  width: 200px;
-  font-size: 30px;
-  justify-content: center;
-  align-items: center;
-}
-
+/*Detalles*/
 .detailInfo{
   background-color: lightcyan;
   display: grid;
