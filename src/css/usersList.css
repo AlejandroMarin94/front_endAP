@@ -11,6 +11,8 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
+  gap: 10px;
+  margin: 10px;
 }
 
 .userListDiv{
@@ -18,7 +20,8 @@
   grid-template-columns: repeat(3, 1fr);
   justify-items: center;
   padding: 10px;
-  gap: 10px
+  gap: 10px;
+  margin: 10px;
 }
 
 .listElement{
@@ -34,12 +37,24 @@
   font-size: 18px;
 }
 
-.listElement::hover{
+.listElement:hover{
   cursor: pointer;
+  padding: 40px;
+  margin: 0px;
+  font-size: 22px;
 }
 
 .referenceElement{
-  
+  display: flex;
+  flex-direction: column;
+  border: 1px solid black;
+  padding: 30px;
+  background-color: lightgrey;
+  height: 75px;
+  width: 200px;
+  font-size: 30px;
+  justify-content: center;
+  align-items: center;
 }
 
 .detailInfo{

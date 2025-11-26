@@ -14,7 +14,7 @@ const edad = document.createElement("p")
 edad.textContent = "Edad"
 edad.className = "referenceElement"
 const emails = document.createElement("p")
-emails.textContent = "Correos Electrónico"
+emails.textContent = "Corre Electrónico"
 emails.className = "referenceElement"
 
 const mainInfoDiv = document.createElement("div")
