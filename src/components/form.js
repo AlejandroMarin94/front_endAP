@@ -49,7 +49,7 @@ export function formulario(container) {
 
 
   // FUNCION PARA QUE SE MUEVA EL DINOSARUIO
-moveanimation(img, submitButton);
+//moveanimation(img, submitButton);
 
   form.appendChild(divImg);
   form.appendChild(userLabel);

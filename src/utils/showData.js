@@ -1,6 +1,8 @@
-import { moveAnimationEntrada } from "./movieAnimation";
+import { moveanimation, moveAnimationEntrada } from "./movieAnimation";
 
 export function showData(data) {
+  console.log("Datos recibidos", data);
+  
   const resElement = document.querySelector("#response");
   resElement.textContent = "";
   const responseContainer = document.createElement("div");
@@ -13,6 +15,7 @@ export function showData(data) {
       responseContainer.classList.add("success");
       localStorage.setItem("userData", JSON.stringify(data.userData));
       responseContainer.textContent = `Bienvenido ${data.userData.name}, eres ${data.userData.role}`;
+      moveanimation(imgMove)
 
       setTimeout(() => {
         loginCard.classList.remove("visible");

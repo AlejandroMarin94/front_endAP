@@ -1,8 +1,8 @@
 
-export function moveanimation(imgMove, button) {
+export function moveanimation(imgMove) {
 
   
-  button.addEventListener("click", (e) => {
+  //button.addEventListener("click", (e) => {
     //e.preventDefault();
 
     imgMove.classList.add("desplazar")
@@ -10,7 +10,7 @@ export function moveanimation(imgMove, button) {
     setTimeout(() => {
       imgMove.classList.remove("desplazar");
     }, 1000);*/
-  });
+  ;
 };
 
 
