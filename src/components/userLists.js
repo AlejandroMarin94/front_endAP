@@ -1,57 +1,72 @@
 import { seeDetails } from "../utils/seeDetails";
 
-export function createUserList(users){
+export function createUserList(users) {
+  const userMain = document.createElement("div"); //Este div contiene los títulos y la información en grid
+  userMain.className = "userListMain";
+  userMain.setAttribute("id", "userListMain");
 
-const userMain = document.createElement("div") //Este div contiene los títulos y la información en grid
-userMain.className="userListMain"
-userMain.setAttribute("id", "userListMain")
+  //Referencia generales
+  const nombres = document.createElement("p"); //Nombre
+  nombres.textContent = "Nombre";
+  nombres.className = "referenceElement";
+  const edad = document.createElement("p"); //Edad
+  edad.textContent = "Edad";
+  edad.className = "referenceElement";
+  const emails = document.createElement("p"); //correo
+  emails.textContent = "Corre Electrónico";
+  emails.className = "referenceElement";
 
-//Referencia generales
-const nombres = document.createElement("p") //Nombre
-nombres.textContent = "Nombre"
-nombres.className="referenceElement"
-const edad = document.createElement("p") //Edad
-edad.textContent = "Edad"
-edad.className = "referenceElement"
-const emails = document.createElement("p") //correo
-emails.textContent = "Corre Electrónico"
-emails.className = "referenceElement"
+  const mainInfoDiv = document.createElement("div"); //Div que contiene elementos previos
+  mainInfoDiv.classList.add("userListDiv");
+  mainInfoDiv.classList.add("userListDivReference");
+  mainInfoDiv.setAttribute("id", "userListDiv");
 
-const mainInfoDiv = document.createElement("div") //Div que contiene elementos previos
-mainInfoDiv.className="userListDiv"
-mainInfoDiv.setAttribute("id", "userListDiv")
+  mainInfoDiv.appendChild(nombres);
+  mainInfoDiv.appendChild(edad);
+  mainInfoDiv.appendChild(emails);
+  userMain.appendChild(mainInfoDiv);
 
-mainInfoDiv.appendChild(nombres)
-mainInfoDiv.appendChild(edad)
-mainInfoDiv.appendChild(emails)
-userMain.appendChild(mainInfoDiv)
+  let counter = 0;
+  //Esto recorre todos los usuarios y los añade a un grid
+  users.forEach((u) => {
+    const nombreInfo = document.createElement("p"); //Nombres
+    nombreInfo.textContent = u.name;
+    nombreInfo.className = "listElement";
+    const edadInfo = document.createElement("p"); //Edades
+    edadInfo.textContent = u.age;
+    edadInfo.className = "listElement";
+    const emailInfo = document.createElement("p"); //Correos
+    emailInfo.textContent = u.email;
+    emailInfo.className = "listElement";
 
-console.log(mainInfoDiv)
-console.log(users)
-//Esto recorre todos los usuarios y los añade a un grid
-users.forEach(u => {
-  const nombreInfo = document.createElement("p") //Nombres
-  nombreInfo.textContent=u.name
-  nombreInfo.className="listElement"
-  const edadInfo = document.createElement("p") //Edades
-  edadInfo.textContent=u.age
-  edadInfo.className="listElement"
-  const emailInfo = document.createElement("p") //Correos
-  emailInfo.textContent=u.email
-  emailInfo.className="listElement"
-  const infoDiv = document.createElement("div") //Div que los contienen
-  infoDiv.className="userListDiv"
-  infoDiv.setAttribute("id", "userListDiv")
+    const infoDiv = document.createElement("div"); //Div que los contienen
+    infoDiv.classList.add("userListDiv");
+    infoDiv.setAttribute("id", "userListDiv");
 
-  infoDiv.appendChild(nombreInfo)
-  infoDiv.appendChild(edadInfo)
-  infoDiv.appendChild(emailInfo)
 
-  userMain.appendChild(infoDiv)
+    if (counter === 0) {
+      infoDiv.classList.add("userListDiv1");
+      seeDetails(infoDiv, counter); //Esta función hace que los divs tengan un addEventListener que alterne entre mostrar todo y detallado
+       counter++;
+    } else if (counter === 1) {
+      infoDiv.classList.add("userListDiv2");
+      seeDetails(infoDiv, counter); //Esta función hace que los divs tengan un addEventListener que alterne entre mostrar todo y detallado
+      counter++;
+    } else if (counter === 2) {
+      infoDiv.classList.add("userListDiv3");
+      seeDetails(infoDiv, counter); //Esta función hace que los divs tengan un addEventListener que alterne entre mostrar todo y detallado
+      counter = 0;
+    }
 
-  seeDetails(infoDiv) //Esta función hace que los divs tengan un addEventListener que alterne entre mostrar todo y detallado
+    infoDiv.appendChild(nombreInfo);
+    infoDiv.appendChild(edadInfo);
+    infoDiv.appendChild(emailInfo);
 
-  })
+    userMain.appendChild(infoDiv);
+    
+   
+    
+  });
 
   return userMain; //se devuelve el elemento con todo dentro
-};
+}
