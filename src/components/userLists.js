@@ -13,7 +13,7 @@ export function createUserList(users) {
   edad.textContent = "Edad";
   edad.className = "referenceElement";
   const emails = document.createElement("p"); //correo
-  emails.textContent = "Corre Electrónico";
+  emails.textContent = "Correo Electrónico";
   emails.className = "referenceElement";
 
   const mainInfoDiv = document.createElement("div"); //Div que contiene elementos previos
@@ -44,6 +44,7 @@ export function createUserList(users) {
     
     const glassImg = document.createElement("img")
     glassImg.setAttribute("src", "/lupa.png")
+    glassImg.setAttribute("id", "seeDetailsButton");
     glassImg.classList.add("img")
 
     detailsButton.appendChild(glassImg)

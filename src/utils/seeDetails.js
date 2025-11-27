@@ -1,6 +1,7 @@
 export function seeDetails(userDiv, counter) {
   userDiv.addEventListener("click", (event) => {
-    if (event.target && event.target.id === "seeDetailsButton") {
+    if (event.target.id === "seeDetailsButton") {
+      console.log("ready")
       const unimportantDivs = document.querySelectorAll("#userListDiv");
 
       if (userDiv.classList.contains("userListDiv")) {
