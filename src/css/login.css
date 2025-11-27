@@ -4,6 +4,7 @@ body {
   place-items: center;
   min-width: 320px;
   min-height: 100vh;
+  background-color: var(--color-bg);
 }
 
 
@@ -14,6 +15,8 @@ body {
   padding: 2rem;
   text-align: center;
 }
+
+
 
 .login-card {
   background-color: #A8D5BA;
@@ -34,11 +37,25 @@ body {
 
 
 
+
 #username,
 #password {
   border-radius: 30px;
   height: 4rem;
   padding-left: 2rem;
+  font-family: var(--font-main);
+  font-size: 1rem;
+ 
+}
+
+#response{
+  margin-top: 1rem;
+  font-family: var(--font-main);
+  font-size: 1rem;
+  
+
+
+  
 }
 
 
@@ -61,12 +78,13 @@ button {
   padding: 0.6em 1.2em;
   font-size: 1em;
   font-weight: 500;
-  font-family: inherit;
-  background-color: #2E7D32;
+  font-family: var(--font-main);
+  background-color: var(--color-primary);
   color: #fff;
   cursor: pointer;
   transition: border-color 0.25s;
   margin-bottom: 1rem;
+
 }
 
 
@@ -106,6 +124,7 @@ button {
 
 }
 
+/*
 .hidden {
   display: none;
 }
@@ -113,21 +132,17 @@ button {
 .visible {
   display: flex;
 }
-/* PARA QUE EL DINOSAURIO SE COLOQUE EN MEDIO DE LA PANTALLA ARRIBA */
-.animacion-entrada {
-
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  max-width: 1280px;
-  padding: 2rem;
-  text-align: center;
-}
+*/
   
 
 .mainContainer{
   height: 300px;
 
 }
+
+.appContainer{
+  height: 100vh;
+
+}
+
 

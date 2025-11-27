@@ -16,12 +16,10 @@ export function showData(data) {
     case "Success":
       responseContainer.classList.add("success");
       localStorage.setItem("userData", JSON.stringify(data.userData));
-      responseContainer.textContent = `Bienvenido ${data.userData.name}, eres ${data.userData.role}`;
+      //responseContainer.textContent = `Bienvenido ${data.userData.name}, eres ${data.userData.role}`;
       moveanimation(imgMove);
 
-
       setTimeout(() => {
-
         loginCard.remove();
 
         viewPpalAdminPanel(appContainer, imgMove);

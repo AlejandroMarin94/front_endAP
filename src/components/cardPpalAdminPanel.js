@@ -6,10 +6,10 @@ export function viewPpalAdminPanel(container, imgMove) {
 
   const dinoContainer = document.createElement("div");
   dinoContainer.className = "dinoContainer";
-///////////////////////////AQUI METEMOS EL ARRAY DE USUARIOS
+///////////////////////////AQUI METEMOS EL ARRAY DE USUARIOS EN MAIN CONTAINER
   const mainContainer = document.createElement("div");
   mainContainer.className = "mainContainer";
-  mainContainer.textContent = "eSTO ES UNA PRUEBA";
+  mainContainer.textContent = "AQUI VA LA LISTA DE USUARIOS";
 
   moveAnimationEntrada(imgMove);
   dinoContainer.appendChild(imgMove);

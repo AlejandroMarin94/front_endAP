@@ -1,8 +1,8 @@
 import { moveanimation } from "../utils/movieAnimation";
 
-export function formulario(container) {
+export function cardLogin(container) {
   const cardLogin = document.createElement("div");
-  cardLogin.setAttribute("id","login-card");
+  cardLogin.setAttribute("id", "login-card");
   cardLogin.className = "login-card visible";
 
   const divImg = document.createElement("div");
@@ -13,7 +13,6 @@ export function formulario(container) {
   img.setAttribute("src", "/dinosaurio_google.png");
   img.setAttribute("alt", "Dinosaurio en movimiento");
   img.className = "login-image";
-  
 
   divImg.appendChild(img);
 
@@ -45,22 +44,14 @@ export function formulario(container) {
   const divResponse = document.createElement("div");
   divResponse.setAttribute("id", "response");
 
- // divResponse.textContent = "Probando";
-
-
-  // FUNCION PARA QUE SE MUEVA EL DINOSARUIO
-//moveanimation(img, submitButton);
-
   form.appendChild(divImg);
   form.appendChild(userLabel);
   form.appendChild(userInput);
   form.appendChild(passLabel);
   form.appendChild(passInput);
   form.appendChild(submitButton);
-  
 
   cardLogin.appendChild(form);
   container.appendChild(cardLogin);
   container.appendChild(divResponse);
-
 }
