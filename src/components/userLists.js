@@ -38,6 +38,15 @@ export function createUserList(users) {
     const emailInfo = document.createElement("p"); //Correos
     emailInfo.textContent = u.email;
     emailInfo.className = "listElement";
+    const detailsButton = document.createElement("button")
+    detailsButton.classList.add("button")
+    detailsButton.setAttribute("id", "seeDetailsButton");
+    
+    const glassImg = document.createElement("img")
+    glassImg.setAttribute("src", "/lupa.png")
+    glassImg.classList.add("img")
+
+    detailsButton.appendChild(glassImg)
 
     const infoDiv = document.createElement("div"); //Div que los contienen
     infoDiv.classList.add("userListDiv");
@@ -47,21 +56,21 @@ export function createUserList(users) {
     if (counter === 0) {
       infoDiv.classList.add("userListDiv1");
       seeDetails(infoDiv, counter); //Esta función hace que los divs tengan un addEventListener que alterne entre mostrar todo y detallado
-       counter++;
+      counter++;
     } else if (counter === 1) {
       infoDiv.classList.add("userListDiv2");
-      seeDetails(infoDiv, counter); //Esta función hace que los divs tengan un addEventListener que alterne entre mostrar todo y detallado
+      seeDetails(infoDiv, counter); //Lo mismo que antes
       counter++;
     } else if (counter === 2) {
       infoDiv.classList.add("userListDiv3");
-      seeDetails(infoDiv, counter); //Esta función hace que los divs tengan un addEventListener que alterne entre mostrar todo y detallado
+      seeDetails(infoDiv, counter); //Lo mismo que antes
       counter = 0;
     }
 
     infoDiv.appendChild(nombreInfo);
     infoDiv.appendChild(edadInfo);
     infoDiv.appendChild(emailInfo);
-
+    infoDiv.appendChild(detailsButton)
     userMain.appendChild(infoDiv);
     
    
