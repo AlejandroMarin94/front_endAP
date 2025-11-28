@@ -20,13 +20,25 @@
 }
 
 /*Grid en sí*/
+.userListDivReference{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) 50px;
+  border: 1px solid black;
+  justify-items: center;
+  align-items: center;
+  height: 100px;
+  gap: 10px;
+}
+
 .userListDiv{
   display: grid;
   grid-template-columns: repeat(3, 1fr) 50px;
   justify-items: center;
+  align-items: center;
   gap: 10px;
   border: 1px solid black;
   pointer-events: none;
+  height: 100px;
 }
 
 .userListDiv1{
@@ -48,10 +60,7 @@
 
 .referenceElement{
   display: flex;
-  flex-direction: column;
-  padding: 10px;
-  height: 35px;
-  width: 200px;
+  width: 250px;
   font-size: 30px;
   justify-content: center;
   align-items: center;
@@ -59,12 +68,13 @@
 
 /*Datos de los usuarios*/
 .listElement{
-  display: flex;
-  flex-direction: column;
-  padding: 10px;
   justify-content: center;
   align-items: center;
   font-size: 18px;
+}
+
+.fullName{
+  align-self: left;
 }
 
 .button{

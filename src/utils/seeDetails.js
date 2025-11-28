@@ -1,7 +1,6 @@
 export function seeDetails(userDiv, counter) {
   userDiv.addEventListener("click", (event) => {
     if (event.target.id === "seeDetailsButton" || event.target.id === "seeDetailsButtonImg") {
-      console.log("ready")
       const unimportantDivs = document.querySelectorAll("#userListDiv");
       const buttonImg = document.querySelector("#seeDetailsButtonImg")
       
@@ -32,9 +31,9 @@ export function seeDetails(userDiv, counter) {
           userDiv.classList.add("userListDiv1");
         } else if (counter === 1) {
           userDiv.classList.add("userListDiv2");
-        } else if (counter === 2) {
+        } /*else if (counter === 2) {
           userDiv.classList.add("userListDiv3");
-        }
+        }*/
         unimportantDivs.forEach((div) => {
           div.classList.remove("hidden");
         });

@@ -7,7 +7,7 @@ export function createUserList(users) {
 
   //Referencia generales
   const nombres = document.createElement("p"); //Nombre
-  nombres.textContent = "Nombre";
+  nombres.textContent = "Nombre completo";
   nombres.className = "referenceElement";
   const edad = document.createElement("p"); //Edad
   edad.textContent = "Edad";
@@ -17,7 +17,6 @@ export function createUserList(users) {
   emails.className = "referenceElement";
 
   const mainInfoDiv = document.createElement("div"); //Div que contiene elementos previos
-  mainInfoDiv.classList.add("userListDiv");
   mainInfoDiv.classList.add("userListDivReference");
   mainInfoDiv.setAttribute("id", "userListDiv");
 
@@ -31,7 +30,16 @@ export function createUserList(users) {
   users.forEach((u) => {
     const nombreInfo = document.createElement("p"); //Nombres
     nombreInfo.textContent = u.name;
-    nombreInfo.className = "listElement";
+   
+    const lastNameInfo = document.createElement("p"); //Nombres
+    lastNameInfo.textContent = u.lastName;
+    
+    const fullNameInfo = document.createElement("p")
+    fullNameInfo.classList.add("listElement");
+    fullNameInfo.classList.add("fullName");
+    fullNameInfo.appendChild(nombreInfo)
+    fullNameInfo.appendChild(lastNameInfo)
+
     const edadInfo = document.createElement("p"); //Edades
     edadInfo.textContent = u.age;
     edadInfo.className = "listElement";
@@ -61,14 +69,14 @@ export function createUserList(users) {
     } else if (counter === 1) {
       infoDiv.classList.add("userListDiv2");
       seeDetails(infoDiv, counter); //Lo mismo que antes
-      counter++;
-    } else if (counter === 2) {
+      counter=0;
+    } /*else if (counter === 2) {
       infoDiv.classList.add("userListDiv3");
       seeDetails(infoDiv, counter); //Lo mismo que antes
       counter = 0;
-    }
+    }*/
 
-    infoDiv.appendChild(nombreInfo);
+    infoDiv.appendChild(fullNameInfo);
     infoDiv.appendChild(edadInfo);
     infoDiv.appendChild(emailInfo);
     infoDiv.appendChild(detailsButton)
