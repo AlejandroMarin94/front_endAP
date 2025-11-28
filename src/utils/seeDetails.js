@@ -1,19 +1,33 @@
 export function seeDetails(userDiv, counter) {
   userDiv.addEventListener("click", (event) => {
-    if (event.target.id === "seeDetailsButton") {
+    if (event.target.id === "seeDetailsButton" || event.target.id === "seeDetailsButtonImg") {
       console.log("ready")
       const unimportantDivs = document.querySelectorAll("#userListDiv");
+      const buttonImg = document.querySelector("#seeDetailsButtonImg")
+      
 
       if (userDiv.classList.contains("userListDiv")) {
         console.log("List");
         unimportantDivs.forEach((div) => {
           div.classList.add("hidden");
         });
+        buttonImg.setAttribute("src", "/goBack.png")
         userDiv.className = "detailInfo";
+
+        const profilePicture = document.createElement("img")
+        profilePicture.classList.add("img")
+        profilePicture.classList.add("profilePicture")
+        profilePicture.setAttribute("src", "/genericPFP.png")
+        profilePicture.setAttribute("id", "PFP")
+        userDiv.appendChild(profilePicture)
       } else if (userDiv.classList.contains("detailInfo")) {
         console.log("info");
         userDiv.classList.remove("detailInfo");
         userDiv.classList.add("userListDiv");
+        const profilePicture = document.querySelector("#PFP")
+        userDiv.removeChild(profilePicture)
+        buttonImg.setAttribute("src", "/editUser.png")
+        
         if (counter === 0) {
           userDiv.classList.add("userListDiv1");
         } else if (counter === 1) {

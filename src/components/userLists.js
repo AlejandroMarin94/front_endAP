@@ -44,7 +44,7 @@ export function createUserList(users) {
     
     const glassImg = document.createElement("img")
     glassImg.setAttribute("src", "/editUser.png")
-    glassImg.setAttribute("id", "seeDetailsButton");
+    glassImg.setAttribute("id", "seeDetailsButtonImg");
     glassImg.classList.add("img")
 
     detailsButton.appendChild(glassImg)
