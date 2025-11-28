@@ -30,20 +30,20 @@
 }
 
 .userListDiv1{
-  background-color: #89f0b0;
+  background-color: #acf7c9;
 }
 
 .userListDiv2{
-  background-color: #5ff398;
+  background-color: #91f1b6;
 }
 
 .userListDiv3{
-  background-color: #31f8a5;
+  background-color: #78eebd;
 }
 
 /*nombre, edad y correo electronico*/
 .userListDivReference{
-  background-color: #88b9f1;
+  background-color: #78eebd;
 }
 
 .referenceElement{
