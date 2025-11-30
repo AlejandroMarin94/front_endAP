@@ -124,3 +124,30 @@
   width: 80px;
   height: 80px;
 }
+
+.confirmDelete {
+  background-color: rgb(240, 129, 129);
+  width: 500px;
+  margin: auto;
+}
+
+.eliminationWarning {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+}
+
+.eliminationText {
+  margin-left: 10px;
+}
+
+#yesConfirm {
+  border-color: black;
+  margin: 10px;
+}
+
+#noConfirm {
+  border-color: black;
+  margin: 10px;
+}

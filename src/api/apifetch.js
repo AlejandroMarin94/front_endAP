@@ -33,7 +33,7 @@ export async function getData(email, pass) {
     };
     const res = await fetch(url, options);
     console.log("Respuesta del backend");
-
+    console.log("hola", res)
     if (!res.ok) throw new Error("Fallo al realizar la peticion");
     const response = await res.json();
     console.log("JSON recibido", response);
