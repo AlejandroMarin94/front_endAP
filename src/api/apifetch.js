@@ -1,4 +1,22 @@
+
 import { showData } from "../utils/showData.js";
+
+export async function getUsers(){
+ try { const url = "http://localhost:3000/api/users/"
+  const options = {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    };     
+      const res = await fetch(url, options) 
+      if (!res.ok) throw new Error ("Fallo al recibir la petición")
+      const users = await res.json();
+      return users.data
+} catch (error) {
+  console.log(error)
+}}
+
 
 export async function getData(email, pass) {
   try {
