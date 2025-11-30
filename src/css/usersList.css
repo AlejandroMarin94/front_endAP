@@ -95,7 +95,7 @@
 
 /*Detalles*/
 .detailInfo{
-  background-color: #88b9f1;
+  background-color: #78eebd;
   display: grid;
   grid-template-columns: repeat(3, 1fr) 50px 100px 50px;
   justify-items: center;
@@ -117,6 +117,7 @@
   width: 20px;
   height: 20px;
   align-self: center;
+  
 }
 
 .profilePicture {
