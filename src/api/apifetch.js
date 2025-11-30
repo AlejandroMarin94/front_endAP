@@ -1,5 +1,5 @@
 
-import { showData } from "../utils/showData.js";
+import { showData} from "../utils/showData.js";
 
 export async function getUsers(){
  try { const url = "http://localhost:3000/api/users/"

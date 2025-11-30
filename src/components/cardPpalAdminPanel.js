@@ -1,6 +1,9 @@
 import { moveAnimationEntrada } from "../utils/movieAnimation";
+import { getUsers } from "../api/apifetch";
+import { createUserList } from "./userLists";
 
-export function viewPpalAdminPanel(container, imgMove) {
+
+export async function viewPpalAdminPanel(container, imgMove) {
   container.className = "appContainer";
   container.innerHTML = "";
 
@@ -9,7 +12,10 @@ export function viewPpalAdminPanel(container, imgMove) {
 ///////////////////////////AQUI METEMOS EL ARRAY DE USUARIOS EN MAIN CONTAINER
   const mainContainer = document.createElement("div");
   mainContainer.className = "mainContainer";
-  mainContainer.textContent = "AQUI VA LA LISTA DE USUARIOS";
+  const userList = await getUsers()
+  
+const showUserList = createUserList(userList)
+mainContainer.appendChild(showUserList)
 
   moveAnimationEntrada(imgMove);
   dinoContainer.appendChild(imgMove);
