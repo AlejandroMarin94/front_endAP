@@ -82,6 +82,7 @@
   flex-direction: column;
   width: 30px;
   height: 30px;
+  margin: 0;
   align-self: center;
   border-radius: 50%;
   pointer-events: all;
@@ -99,6 +100,7 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr) 50px 100px 50px;
   justify-items: center;
+  align-items: center;
   padding: 30px;
 }
 
