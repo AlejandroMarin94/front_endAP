@@ -1,3 +1,5 @@
+import { deleteSingleUser } from "../api/apifetch"
+
 export function deleteUser(userDiv) {
 
     userDiv.classList.add("hidden")
@@ -33,11 +35,15 @@ export function deleteUser(userDiv) {
     eliminateMessageDiv.appendChild(confirmDelete)
     mainList.appendChild(eliminateMessageDiv)
 
-    confirmButton.addEventListener("click", ()=> {
+    confirmButton.addEventListener("click", () => {
+        const email = userDiv.querySelector("#emailInfo").textContent
+        console.log(email)
+        deleteSingleUser(email)
         confirmDelete.classList.add("hidden")
         mainList.removeChild(userDiv)
         const divs = document.querySelectorAll("#userListDiv")
         divs.forEach((div)=> {div.classList.remove("hidden")})
+        
         
     });
 

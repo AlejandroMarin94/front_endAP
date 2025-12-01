@@ -33,12 +33,34 @@ export async function getData(email, pass) {
     };
     const res = await fetch(url, options);
     console.log("Respuesta del backend");
-    console.log("hola", res)
     if (!res.ok) throw new Error("Fallo al realizar la peticion");
     const response = await res.json();
     console.log("JSON recibido", response);
 
     showData(response);
+  } catch (error) {
+    console.log(error);
+  }
+}
+
+export async function deleteSingleUser(email){
+  try {
+    const url = "http://localhost:3000/api/users/deleteUser";
+    const options = {
+      method: "DELETE",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      params: JSON.stringify({
+        email
+      }),
+    };
+    console.log("inicio peticion")
+    const res = await fetch(url, options);
+    console.log(res);
+    if (!res.ok) throw new Error("Fallo al realizar la peticion");
+    const response = await res.json();
+    console.log("JSON recibido", response);
   } catch (error) {
     console.log(error);
   }
