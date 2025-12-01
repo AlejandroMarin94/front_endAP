@@ -124,15 +124,7 @@ button {
 
 }
 
-/*
-.hidden {
-  display: none;
-}
 
-.visible {
-  display: flex;
-}
-*/
   
 
 .mainContainer{
@@ -143,6 +135,18 @@ button {
 .appContainer{
   height: 100vh;
 
+}
+
+
+.dinoContainer{
+  display: flex;
+  flex-direction: row;
+  gap: 15rem;
+}
+
+
+.hidden {
+  display: none;
 }
 
 

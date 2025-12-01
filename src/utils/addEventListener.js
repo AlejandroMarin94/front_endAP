@@ -1,4 +1,5 @@
-import { getData } from "../api/apifetch.js";
+import { createUser, getData } from "../api/apifetch.js";
+import { newUser } from "../components/newUser.js";
 
 export function loginInputs(formulario) {
   formulario.addEventListener("submit", (e) => {
@@ -13,5 +14,45 @@ export function loginInputs(formulario) {
 
     // NOS LLEVA A LA PETICION FETCH DONDE VAMOS A PEDIR EMAIL Y PASS
     getData(email, pass);
+  });
+}
+
+export function buttonNewUser(button, container) {
+  button.addEventListener("click", () => {
+    const mainContainer = document.querySelector("#mainContainer");
+    const formNewUser = document.querySelector("#formNewUser");
+
+    mainContainer.classList.add("hidden");
+    if (!formNewUser) {
+      newUser(container);
+    }
+  });
+}
+
+export function submitCreateUser(formNewUser, inputs) {
+  const {
+    inputNameElement,
+    inputLastNameElement,
+    inputEmailElement,
+    inputPasswordElement,
+    inputAgeElement,
+  } = inputs;
+  formNewUser.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const newUser = {
+      name: inputNameElement.value,
+      lastName: inputLastNameElement.value,
+      age: inputAgeElement.value,
+      email: inputEmailElement.value,
+      password: inputPasswordElement.value,
+    };
+
+    try {
+      const result = await createUser(newUser);
+      console.log("Usuario creado:", result);
+    } catch (error) {
+      console.error("Error al crear usuario:", error);
+    }
   });
 }

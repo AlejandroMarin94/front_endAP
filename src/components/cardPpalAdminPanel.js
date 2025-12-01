@@ -1,7 +1,7 @@
 import { moveAnimationEntrada } from "../utils/movieAnimation";
 import { getUsers } from "../api/apifetch";
 import { createUserList } from "./userLists";
-
+import { newUser } from "./newUser";
 
 export async function viewPpalAdminPanel(container, imgMove) {
   container.className = "appContainer";
@@ -9,15 +9,53 @@ export async function viewPpalAdminPanel(container, imgMove) {
 
   const dinoContainer = document.createElement("div");
   dinoContainer.className = "dinoContainer";
-///////////////////////////AQUI METEMOS EL ARRAY DE USUARIOS EN MAIN CONTAINER
+  dinoContainer.id = "dinoContainer"
+  ///////////////////////////AQUI METEMOS EL ARRAY DE USUARIOS EN MAIN CONTAINER
   const mainContainer = document.createElement("div");
   mainContainer.className = "mainContainer";
-  const userList = await getUsers()
+  mainContainer.id = "mainContainer";
+  const userList = await getUsers();
+
+  const buttonNewUser = document.createElement("button");
+  buttonNewUser.className = "buttonNewUser";
+  buttonNewUser.textContent = "Añadir usuario";
+
   
-const showUserList = createUserList(userList)
-mainContainer.appendChild(showUserList)
+
+  buttonNewUser.addEventListener("click", () => {
+    const formNewUser = document.querySelector("#formNewUser");
+    let buttonAtrasPanelUsuarios = document.querySelector(".buttonAtrasPanelUsuarios");
+   if(!buttonAtrasPanelUsuarios){
+    const buttonAtrasPanelUsuarios = document.createElement("button");
+  buttonAtrasPanelUsuarios.className = "buttonAtrasPanelUsuarios";
+  buttonAtrasPanelUsuarios.textContent = "Panel Usuarios";
+
+  
+  buttonAtrasPanelUsuarios.addEventListener("click", () => {
+      mainContainer.classList.remove("hidden");
+      const formNewUser = document.querySelector("#formNewUser");
+      if (formNewUser) formNewUser.remove();
+      buttonAtrasPanelUsuarios.remove();
+    });
+
+  dinoContainer.appendChild(buttonAtrasPanelUsuarios)
+   }
+
+
+    if (mainContainer) {
+      mainContainer.classList.add("hidden");
+    }
+    if (!formNewUser) {
+      newUser(container);
+    }
+  });
+
+  const showUserList = createUserList(userList);
+  mainContainer.appendChild(showUserList);
 
   moveAnimationEntrada(imgMove);
+  dinoContainer.appendChild(buttonNewUser);
+  
   dinoContainer.appendChild(imgMove);
 
   container.appendChild(dinoContainer);
