@@ -33,7 +33,6 @@ export async function getData(email, pass) {
     };
     const res = await fetch(url, options);
     console.log("Respuesta del backend");
-
     if (!res.ok) throw new Error("Fallo al realizar la peticion");
     const response = await res.json();
     console.log("JSON recibido", response);
@@ -43,6 +42,7 @@ export async function getData(email, pass) {
     console.log(error);
   }
 }
+
 
 export async function createUser(newUser) {
   try {
@@ -65,3 +65,29 @@ export async function createUser(newUser) {
     console.log("Error creando usuario", error);
   }
 }
+
+//ESTA FUNCIÓN HAY QUE CAMBIARLA DE SITIO
+
+export async function deleteSingleUser(email){
+  try {
+    const url = "http://localhost:3000/api/users/deleteUser";
+    const options = {
+      method: "DELETE",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        email
+      }),
+    };
+    console.log("inicio peticion")
+    const res = await fetch(url, options);
+    console.log(res);
+    if (!res.ok) throw new Error("Fallo al realizar la peticion");
+    const response = await res.json();
+    console.log("JSON recibido", response);
+  } catch (error) {
+    console.log(error)
+  }
+}
+

@@ -82,6 +82,7 @@
   flex-direction: column;
   width: 30px;
   height: 30px;
+  margin: 0;
   align-self: center;
   border-radius: 50%;
   pointer-events: all;
@@ -95,10 +96,11 @@
 
 /*Detalles*/
 .detailInfo{
-  background-color: #88b9f1;
+  background-color: #78eebd;
   display: grid;
   grid-template-columns: repeat(3, 1fr) 50px 100px 50px;
   justify-items: center;
+  align-items: center;
   padding: 30px;
 }
 
@@ -117,10 +119,38 @@
   width: 20px;
   height: 20px;
   align-self: center;
+  
 }
 
 .profilePicture {
   background-color: aliceblue;
   width: 80px;
   height: 80px;
+}
+
+.confirmDelete {
+  background-color: rgb(240, 129, 129);
+  width: 500px;
+  margin: auto;
+}
+
+.eliminationWarning {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+}
+
+.eliminationText {
+  margin-left: 10px;
+}
+
+#yesConfirm {
+  border-color: black;
+  margin: 10px;
+}
+
+#noConfirm {
+  border-color: black;
+  margin: 10px;
 }

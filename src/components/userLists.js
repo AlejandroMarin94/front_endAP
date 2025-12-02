@@ -46,6 +46,7 @@ export function createUserList(users) {
     const emailInfo = document.createElement("p"); //Correos
     emailInfo.textContent = u.email;
     emailInfo.className = "listElement";
+    emailInfo.setAttribute("id", "emailInfo")
     const detailsButton = document.createElement("button")
     detailsButton.classList.add("button")
     detailsButton.setAttribute("id", "seeDetailsButton");
