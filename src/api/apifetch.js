@@ -43,6 +43,8 @@ export async function getData(email, pass) {
   }
 }
 
+//ESTA FUNCIÓN HAY QUE CAMBIARLA DE SITIO
+
 export async function deleteSingleUser(email){
   try {
     const url = "http://localhost:3000/api/users/deleteUser";
@@ -51,7 +53,7 @@ export async function deleteSingleUser(email){
       headers: {
         "Content-Type": "application/json",
       },
-      params: JSON.stringify({
+      body: JSON.stringify({
         email
       }),
     };
@@ -62,6 +64,6 @@ export async function deleteSingleUser(email){
     const response = await res.json();
     console.log("JSON recibido", response);
   } catch (error) {
-    console.log(error);
+    console.log(error)
   }
 }
