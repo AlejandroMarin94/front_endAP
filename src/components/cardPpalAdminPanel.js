@@ -32,6 +32,9 @@ export async function viewPpalAdminPanel(container, imgMove) {
 
   
   buttonAtrasPanelUsuarios.addEventListener("click", () => {
+    const cleanMessage = document.querySelector("#messageCreateUser")
+    cleanMessage.innerHTML = ""
+    
       mainContainer.classList.remove("hidden");
       const formNewUser = document.querySelector("#formNewUser");
       if (formNewUser) formNewUser.remove();

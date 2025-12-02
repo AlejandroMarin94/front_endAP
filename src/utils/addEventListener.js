@@ -21,6 +21,7 @@ export function buttonNewUser(button, container) {
   button.addEventListener("click", () => {
     const mainContainer = document.querySelector("#mainContainer");
     const formNewUser = document.querySelector("#formNewUser");
+    const divButton = document.querySelector("#divButton");
 
     mainContainer.classList.add("hidden");
     if (!formNewUser) {
@@ -50,6 +51,13 @@ export function submitCreateUser(formNewUser, inputs) {
 
     try {
       const result = await createUser(newUser);
+
+      const exitoCreateUser = document.querySelector("#messageCreateUser");
+
+      if (result.status === "Success")
+        exitoCreateUser.textContent = result.message;
+      else if (result.status ==="Failed")
+        exitoCreateUser.textContent = result.message;
       console.log("Usuario creado:", result);
     } catch (error) {
       console.error("Error al crear usuario:", error);
