@@ -4,7 +4,8 @@ export function seeDetails(userDiv, counter) {
   userDiv.addEventListener("click", (event) => {
     if (event.target.id === "seeDetailsButton" || event.target.id === "seeDetailsButtonImg") {
       const unimportantDivs = document.querySelectorAll("#userListDiv");
-      const buttonImg = document.querySelector("#seeDetailsButtonImg")
+      const buttonImg = userDiv.querySelector("#seeDetailsButtonImg")
+      console.log(buttonImg)
       
 
       if (userDiv.classList.contains("userListDiv")) {
@@ -12,8 +13,11 @@ export function seeDetails(userDiv, counter) {
         unimportantDivs.forEach((div) => {
           div.classList.add("hidden");
         });
-        buttonImg.setAttribute("src", "/goBack.png")
+        
         userDiv.className = "detailInfo";
+        
+        buttonImg.setAttribute("src", "/goBack.png")
+        console.log(buttonImg + "Go back")
 
         const profilePicture = document.createElement("img")
         profilePicture.classList.add("img")
@@ -43,8 +47,10 @@ export function seeDetails(userDiv, counter) {
         userDiv.classList.add("userListDiv");
         const profilePicture = document.querySelector("#PFP")
         userDiv.removeChild(profilePicture)
-        buttonImg.setAttribute("src", "/editUser.png")
         
+        buttonImg.setAttribute("src", "/editUser.png")
+        console.log(buttonImg + "edit User")
+
         const eliminateUser = document.querySelector("#eliminateUser");
         userDiv.removeChild(eliminateUser);
 
