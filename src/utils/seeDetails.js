@@ -29,7 +29,7 @@ export function seeDetails(userDiv, counter) {
         eliminateUser.setAttribute("id", "eliminateUser");
         eliminateUser.classList.add("button");
         const eliminateUserImg = document.createElement("img");
-        eliminateUserImg.setAttribute("src", "/cruz eliminar roja.png");
+        eliminateUserImg.setAttribute("src", "/borrar.png");
         eliminateUserImg.classList.add("img");
         eliminateUser.appendChild(eliminateUserImg);
 
