@@ -91,3 +91,24 @@ export async function deleteSingleUser(email){
   }
 }
 
+export async function editUser(userData){
+  try {
+    const url = "http://localhost:3000/api/users/editUser";
+    const options = {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(userData),
+    };
+    console.log("inicio peticion")
+    const res = await fetch(url, options);
+    console.log(res);
+    if (!res.ok) throw new Error("Fallo al realizar la peticion");
+    const response = await res.json();
+    console.log("JSON recibido", response);
+  } catch (error) {
+    console.log(error)
+  }
+}
+
