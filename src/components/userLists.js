@@ -29,11 +29,13 @@ export function createUserList(users) {
   //Esto recorre todos los usuarios y los añade a un grid
   users.forEach((u) => {
     const nombreInfo = document.createElement("p"); //Nombres
+    nombreInfo.setAttribute("id", "infoName")
     nombreInfo.textContent = u.name;
    
     const lastNameInfo = document.createElement("p"); //Nombres
     lastNameInfo.textContent = u.lastName;
-    
+    lastNameInfo.setAttribute("id", "infoLastName")
+
     const fullNameInfo = document.createElement("p")
     fullNameInfo.classList.add("listElement");
     fullNameInfo.classList.add("fullName");
@@ -43,6 +45,8 @@ export function createUserList(users) {
     const edadInfo = document.createElement("p"); //Edades
     edadInfo.textContent = u.age;
     edadInfo.className = "listElement";
+    edadInfo.setAttribute("id", "infoAge")
+
     const emailInfo = document.createElement("p"); //Correos
     emailInfo.textContent = u.email;
     emailInfo.className = "listElement";

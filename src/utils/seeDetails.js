@@ -1,4 +1,5 @@
 import { deleteUser } from "./deleteUser";
+import { editUserInterface } from "../components/editUser";
 
 export function seeDetails(userDiv, counter) {
   userDiv.addEventListener("click", (event) => {
@@ -33,13 +34,27 @@ export function seeDetails(userDiv, counter) {
         eliminateUserImg.classList.add("img");
         eliminateUser.appendChild(eliminateUserImg);
 
+        const editUser = document.createElement("button");
+        editUser.setAttribute("id", "editUser");
+        editUser.classList.add("button");
+        const editUserImg = document.createElement("img");
+        editUserImg.setAttribute("src", "/editUser.png");
+        editUserImg.classList.add("img");
+        editUser.appendChild(editUserImg);
+
+
         //no creo que este sea un buen lugar para este addEventListener
         eliminateUser.addEventListener("click", () => {
           deleteUser(userDiv);
         });
 
+        editUser.addEventListener("click", () => {
+          editUserInterface(userDiv)
+        })
+
         userDiv.appendChild(profilePicture)
         userDiv.appendChild(eliminateUser);
+        userDiv.appendChild(editUser)
 
       } else if (userDiv.classList.contains("detailInfo")) {
         console.log("info");
