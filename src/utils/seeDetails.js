@@ -69,6 +69,9 @@ export function seeDetails(userDiv, counter) {
         const eliminateUser = document.querySelector("#eliminateUser");
         userDiv.removeChild(eliminateUser);
 
+        const editUser = document.querySelector("#editUser");
+        userDiv.removeChild(editUser);
+
         if (counter === 0) {
           userDiv.classList.add("userListDiv1");
         } else if (counter === 1) {

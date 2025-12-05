@@ -99,7 +99,7 @@
 .detailInfo{
   background-color: #78eebd;
   display: grid;
-  grid-template-columns: repeat(3, 1fr) 50px 100px 50px;
+  grid-template-columns: repeat(3, 1fr) 50px 100px 50px 50px;
   justify-items: center;
   align-items: center;
   padding: 30px;
@@ -154,4 +154,9 @@
 #noConfirm {
   border-color: black;
   margin: 10px;
+}
+
+.formEditUser {
+  display: flex;
+  flex-direction: column;
 }

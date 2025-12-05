@@ -1,6 +1,6 @@
 import { editUser } from "../api/apifetch";
 
-export function editUserInterface(userDiv) {
+export async function editUserInterface(userDiv) {
   userDiv.classList.add("hidden");
   const mainList = document.querySelector("#userListMain");
 
@@ -18,6 +18,8 @@ export function editUserInterface(userDiv) {
   );
   inputNameElement.setAttribute("placeholder", "name");
   labelNameElement.appendChild(inputNameElement);
+
+   console.log("esto es el userDiv"+userDiv.querySelector("#infoName").textContent)
 
   const labelLastNameElement = document.createElement("label");
   const inputLastNameElement = document.createElement("input");
@@ -39,6 +41,7 @@ export function editUserInterface(userDiv) {
   inputAgeElement.setAttribute("placeholder", "age");
   labelAgeElement.appendChild(inputAgeElement);
 
+  
   const labelEmailElement = document.createElement("label");
   const inputEmailElement = document.createElement("input");
   inputEmailElement.setAttribute("type", "email");
@@ -49,12 +52,6 @@ export function editUserInterface(userDiv) {
   inputEmailElement.setAttribute("placeholder", "email");
   labelEmailElement.appendChild(inputEmailElement);
 
-  const labelPasswordElement = document.createElement("label");
-  const inputPasswordElement = document.createElement("input");
-  inputPasswordElement.setAttribute("type", "password");
-  inputPasswordElement.setAttribute("value", "");
-  inputPasswordElement.setAttribute("placeholder", "password");
-  labelPasswordElement.appendChild(inputPasswordElement);
 
   const labelCurrentEmailElement = document.createElement("label");
   const inputCurrentEmailElement = document.createElement("input");
@@ -81,7 +78,6 @@ export function editUserInterface(userDiv) {
   formEditUser.appendChild(labelLastNameElement);
   formEditUser.appendChild(labelAgeElement);
   formEditUser.appendChild(labelEmailElement);
-  formEditUser.appendChild(labelPasswordElement);
   formEditUser.appendChild(labelCurrentEmailElement)
   formEditUser.appendChild(buttonUpdateElement);
   formEditUser.appendChild(buttonReturn)
@@ -92,38 +88,51 @@ export function editUserInterface(userDiv) {
   buttonReturn.addEventListener("click", () => {
     userDiv.classList.remove("hidden");
     formEditUser.classList.add("hidden");
+
   });
 
-  formEditUser.addEventListener("submit", (event) => {
+  formEditUser.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (
       inputCurrentEmailElement.value === "" &&
       inputNameElement.value === "" &&
       inputLastNameElement.value === "" &&
-      inputAgeElement.value === "" &&
-      inputPasswordElement.value === ""
+      inputAgeElement.value === ""
     ) {
-      messageEditUser.textContent ="One of the fields is empty";
+      messageEditUser.textContent = "One of the fields is empty";
     } else {
-        if (inputCurrentEmailElement.value ===
-        userDiv.querySelector("#emailInfo").textContent){
-      const userData = {
-        name: inputNameElement.value,
-        lastName: inputLastNameElement.value,
-        age: inputAgeElement.value,
-        email: inputEmailElement.value,
-        password: inputPasswordElement.value,
-        currentEmail: inputCurrentEmailElement.value,
-      };
-      console.log(userData)
-      editUser(userData);
-      messageEditUser.textContent="User edited correctly";
-      userDiv.classList.remove("hidden");
-      formEditUser.classList.add("hidden");
-        } else {
-            messageEditUser.textContent="Current email is not correct";
-        }}
+      if (inputCurrentEmailElement.value === userDiv.querySelector("#emailInfo").textContent) {
+        const userData = {
+          name: inputNameElement.value,
+          lastName: inputLastNameElement.value,
+          age: inputAgeElement.value,
+          email: inputEmailElement.value,
+          currentEmail: inputCurrentEmailElement.value,
+        };
+        console.log(userData);
+        
+        try {
+          const editedUser = await editUser(userData);
+          messageEditUser.textContent = "User edited correctly";
+          console.log("este es el nuevo usuario editado:", editedUser);
 
-    console.log("Updated User");
+          userDiv.querySelector("#infoName").textContent = editedUser.name;
+          userDiv.querySelector("#infoLastName").textContent = editedUser.lastName;
+          userDiv.querySelector("#infoAge").textContent = editedUser.age;
+          userDiv.querySelector("#emailInfo").textContent = editedUser.email;
+
+          userDiv.classList.remove("hidden");
+          formEditUser.classList.add("hidden");
+
+          console.log("Updated User");
+
+        } catch (error) {
+          messageEditUser.textContent = "Error while updating user.";
+          console.error("Error:", error);
+        }
+      } else {
+        messageEditUser.textContent = "Current email is not correct";
+      }
+    }
   });
 }

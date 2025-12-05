@@ -103,10 +103,10 @@ export async function editUser(userData){
     };
     console.log("inicio peticion")
     const res = await fetch(url, options);
-    console.log(res);
     if (!res.ok) throw new Error("Fallo al realizar la peticion");
     const response = await res.json();
     console.log("JSON recibido", response);
+    return response
   } catch (error) {
     console.log(error)
   }
