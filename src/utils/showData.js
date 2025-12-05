@@ -1,4 +1,5 @@
 import { viewPpalAdminPanel } from "../components/cardPpalAdminPanel";
+import { viewUserRole } from "../components/cardUserRole";
 import { moveanimation } from "./movieAnimation";
 
 export function showData(data) {
@@ -22,7 +23,12 @@ export function showData(data) {
       setTimeout(() => {
         loginCard.remove();
 
-        viewPpalAdminPanel(appContainer, imgMove);
+        if(data.userData.role ==="admin"){
+
+        viewPpalAdminPanel(appContainer, imgMove)
+      } else{ console.log("Hola usuario")
+        viewUserRole( data.userData, appContainer, imgMove);
+      }
       }, 1500);
 
       break;

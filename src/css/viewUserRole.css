@@ -1,0 +1,49 @@
+.containerUserRole {
+  border: 2px solid black;
+  width: 1280px;
+  height: 100%;
+  border-radius: 2rem;
+}
+
+.containerWelcome {
+  display: flex;
+  
+  
+  align-items: center;
+  padding-left: 2rem;
+  height: 4rem;
+  text-align: left;
+  font-size: x-large;
+  font-family: var(--font-heading);
+}
+
+.containerInformation {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5rem;
+  margin-top: 3rem;
+  margin-left: 2rem;
+  align-items: center;
+  height: 4rem;
+  text-align: left;
+  font-size: x-large;
+  font-family: var(--font-heading);
+}
+
+.divName,
+.divLastName,
+.divEmail,
+.divRole {
+  width: 500px;
+  border-radius: 10px;
+  border: 2px solid black;
+  padding-left: 2rem;
+}
+
+#app {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+  height: 80vh;
+}
