@@ -10,6 +10,7 @@ export async function editUserInterface(userDiv) {
   formEditUser.classList.add("formEditUser");
 
   const labelNameElement = document.createElement("label");
+  labelNameElement.setAttribute("id", "editUserElement")
   const inputNameElement = document.createElement("input");
   inputNameElement.setAttribute("type", "text");
   inputNameElement.setAttribute(
@@ -17,11 +18,11 @@ export async function editUserInterface(userDiv) {
     userDiv.querySelector("#infoName").textContent
   );
   inputNameElement.setAttribute("placeholder", "name");
+  inputNameElement.classList.add("editUserInput")
   labelNameElement.appendChild(inputNameElement);
 
-   console.log("esto es el userDiv"+userDiv.querySelector("#infoName").textContent)
-
   const labelLastNameElement = document.createElement("label");
+  labelLastNameElement.setAttribute("id", "editUserElement")
   const inputLastNameElement = document.createElement("input");
   inputLastNameElement.setAttribute("type", "text");
   inputLastNameElement.setAttribute(
@@ -29,9 +30,11 @@ export async function editUserInterface(userDiv) {
     userDiv.querySelector("#infoLastName").textContent
   );
   inputLastNameElement.setAttribute("placeholder", "last name");
+  inputLastNameElement.classList.add("editUserInput")
   labelLastNameElement.appendChild(inputLastNameElement);
 
   const labelAgeElement = document.createElement("label");
+  labelAgeElement.setAttribute("id", "editUserElement")
   const inputAgeElement = document.createElement("input");
   inputAgeElement.setAttribute("type", "number");
   inputAgeElement.setAttribute(
@@ -39,10 +42,12 @@ export async function editUserInterface(userDiv) {
     userDiv.querySelector("#infoAge").textContent
   );
   inputAgeElement.setAttribute("placeholder", "age");
+  inputAgeElement.classList.add("editUserInput")
   labelAgeElement.appendChild(inputAgeElement);
 
   
   const labelEmailElement = document.createElement("label");
+  labelEmailElement.setAttribute("id", "editUserElement")
   const inputEmailElement = document.createElement("input");
   inputEmailElement.setAttribute("type", "email");
   inputEmailElement.setAttribute(
@@ -50,10 +55,12 @@ export async function editUserInterface(userDiv) {
     userDiv.querySelector("#emailInfo").textContent
   );
   inputEmailElement.setAttribute("placeholder", "email");
+  inputEmailElement.classList.add("editUserInput")
   labelEmailElement.appendChild(inputEmailElement);
 
 
   const labelCurrentEmailElement = document.createElement("label");
+  labelCurrentEmailElement.setAttribute("id", "editUserElement")
   const inputCurrentEmailElement = document.createElement("input");
   inputCurrentEmailElement.setAttribute("type", "email");
   inputCurrentEmailElement.setAttribute("value", "");
@@ -61,15 +68,18 @@ export async function editUserInterface(userDiv) {
     "placeholder",
     "Introduce your old email for verification"
   );
+  inputCurrentEmailElement.classList.add("editUserInput")
   labelCurrentEmailElement.appendChild(inputCurrentEmailElement);
 
   const buttonUpdateElement = document.createElement("button");
   buttonUpdateElement.textContent = "Update";
   buttonUpdateElement.setAttribute("type", "submit");
+  buttonUpdateElement.classList.add("editUserButton");
 
   const buttonReturn = document.createElement("button");
   buttonReturn.textContent = "Return";
-  buttonReturn.setAttribute("id", "buttonReturn")
+  buttonReturn.setAttribute("id", "buttonReturn");
+  buttonReturn.classList.add("editUserButton");
 
   const messageEditUser = document.createElement("div");
   messageEditUser.setAttribute("id", "messageEditUser");
@@ -114,7 +124,6 @@ export async function editUserInterface(userDiv) {
         try {
           const editedUser = await editUser(userData);
           messageEditUser.textContent = "User edited correctly";
-          console.log("este es el nuevo usuario editado:", editedUser);
 
           userDiv.querySelector("#infoName").textContent = editedUser.name;
           userDiv.querySelector("#infoLastName").textContent = editedUser.lastName;
@@ -123,8 +132,6 @@ export async function editUserInterface(userDiv) {
 
           userDiv.classList.remove("hidden");
           formEditUser.classList.add("hidden");
-
-          console.log("Updated User");
 
         } catch (error) {
           messageEditUser.textContent = "Error while updating user.";

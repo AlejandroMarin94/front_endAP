@@ -159,4 +159,22 @@
 .formEditUser {
   display: flex;
   flex-direction: column;
+  width: auto;
+  border: 5px solid rgb(28, 100, 44);
+  border-radius: 10%;
+  align-items: center;
+}
+
+#editUserElement{
+  width: 100%;
+  padding: 10px;
+}
+
+.editUserInput {
+  width: 80%;
+  height: 30px;
+}
+
+.editUserButton {
+  width:90%;
 }
