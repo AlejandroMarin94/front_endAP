@@ -54,7 +54,7 @@ export function createUserList(users) {
     const detailsButton = document.createElement("button")
     detailsButton.classList.add("button")
     detailsButton.setAttribute("id", "seeDetailsButton");
-    
+
     const glassImg = document.createElement("img")
     glassImg.setAttribute("src", "/editUser.png")
     glassImg.setAttribute("id", "seeDetailsButtonImg");

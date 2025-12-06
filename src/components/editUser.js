@@ -1,4 +1,4 @@
-import { editUser } from "../api/apifetch";
+import { editUser, validatePassword } from "../api/apifetch";
 
 export async function editUserInterface(userDiv) {
   userDiv.classList.add("hidden");
@@ -10,8 +10,8 @@ export async function editUserInterface(userDiv) {
   formEditUser.classList.add("formEditUser");
 
   const labelNameElement = document.createElement("label");
-  labelNameElement.setAttribute("id", "editUserElement")
-  labelNameElement.textContent="Nombre: "
+  labelNameElement.setAttribute("id", "editUserElement");
+  labelNameElement.textContent = "Nombre: ";
   const inputNameElement = document.createElement("input");
   inputNameElement.setAttribute("type", "text");
   inputNameElement.setAttribute(
@@ -19,12 +19,12 @@ export async function editUserInterface(userDiv) {
     userDiv.querySelector("#infoName").textContent
   );
   inputNameElement.setAttribute("placeholder", "name");
-  inputNameElement.classList.add("editUserInput")
+  inputNameElement.classList.add("editUserInput");
   labelNameElement.appendChild(inputNameElement);
 
   const labelLastNameElement = document.createElement("label");
-  labelLastNameElement.setAttribute("id", "editUserElement")
-  labelLastNameElement.textContent="Apellido: "
+  labelLastNameElement.setAttribute("id", "editUserElement");
+  labelLastNameElement.textContent = "Apellido: ";
   const inputLastNameElement = document.createElement("input");
   inputLastNameElement.setAttribute("type", "text");
   inputLastNameElement.setAttribute(
@@ -32,12 +32,12 @@ export async function editUserInterface(userDiv) {
     userDiv.querySelector("#infoLastName").textContent
   );
   inputLastNameElement.setAttribute("placeholder", "last name");
-  inputLastNameElement.classList.add("editUserInput")
+  inputLastNameElement.classList.add("editUserInput");
   labelLastNameElement.appendChild(inputLastNameElement);
 
   const labelAgeElement = document.createElement("label");
-  labelAgeElement.setAttribute("id", "editUserElement")
-  labelAgeElement.textContent="Edad: "
+  labelAgeElement.setAttribute("id", "editUserElement");
+  labelAgeElement.textContent = "Edad: ";
   const inputAgeElement = document.createElement("input");
   inputAgeElement.setAttribute("type", "number");
   inputAgeElement.setAttribute(
@@ -45,13 +45,12 @@ export async function editUserInterface(userDiv) {
     userDiv.querySelector("#infoAge").textContent
   );
   inputAgeElement.setAttribute("placeholder", "age");
-  inputAgeElement.classList.add("editUserInput")
+  inputAgeElement.classList.add("editUserInput");
   labelAgeElement.appendChild(inputAgeElement);
 
-  
   const labelEmailElement = document.createElement("label");
-  labelEmailElement.setAttribute("id", "editUserElement")
-  labelEmailElement.textContent="Email: "
+  labelEmailElement.setAttribute("id", "editUserElement");
+  labelEmailElement.textContent = "Email: ";
   const inputEmailElement = document.createElement("input");
   inputEmailElement.setAttribute("type", "email");
   inputEmailElement.setAttribute(
@@ -59,21 +58,21 @@ export async function editUserInterface(userDiv) {
     userDiv.querySelector("#emailInfo").textContent
   );
   inputEmailElement.setAttribute("placeholder", "email");
-  inputEmailElement.classList.add("editUserInput")
+  inputEmailElement.classList.add("editUserInput");
   labelEmailElement.appendChild(inputEmailElement);
 
   const labelPasswordElement = document.createElement("label");
-  labelPasswordElement.setAttribute("id", "editUserElement")
-  labelPasswordElement.textContent="Contraseña: "
+  labelPasswordElement.setAttribute("id", "editUserElement");
+  labelPasswordElement.textContent = "Contraseña: ";
   const inputPasswordElement = document.createElement("input");
   inputPasswordElement.setAttribute("type", "password");
   inputPasswordElement.setAttribute("placeholder", "password");
-  inputPasswordElement.classList.add("editUserInput")
+  inputPasswordElement.classList.add("editUserInput");
   labelPasswordElement.appendChild(inputPasswordElement);
 
   const labelCurrentEmailElement = document.createElement("label");
-  labelCurrentEmailElement.setAttribute("id", "editUserElement")
-  labelCurrentEmailElement.textContent="Correo de verificación: "
+  labelCurrentEmailElement.setAttribute("id", "editUserElement");
+  labelCurrentEmailElement.textContent = "Correo de verificación: ";
   const inputCurrentEmailElement = document.createElement("input");
   inputCurrentEmailElement.setAttribute("type", "email");
   inputCurrentEmailElement.setAttribute("value", "");
@@ -81,8 +80,21 @@ export async function editUserInterface(userDiv) {
     "placeholder",
     "Introduce your old email for verification"
   );
-  inputCurrentEmailElement.classList.add("editUserInput")
+  inputCurrentEmailElement.classList.add("editUserInput");
   labelCurrentEmailElement.appendChild(inputCurrentEmailElement);
+
+  const labelCurrentPasswordElement = document.createElement("label");
+  labelCurrentPasswordElement.setAttribute("id", "editUserElement");
+  labelCurrentPasswordElement.textContent = "Contraseña antigua: ";
+  const inputCurrentPasswordElement = document.createElement("input");
+  inputCurrentPasswordElement.setAttribute("type", "password");
+  inputCurrentPasswordElement.setAttribute("value", "");
+  inputCurrentPasswordElement.setAttribute(
+    "placeholder",
+    "Introduce your old password for verification"
+  );
+  inputCurrentPasswordElement.classList.add("editUserInput");
+  labelCurrentPasswordElement.appendChild(inputCurrentPasswordElement);
 
   const buttonUpdateElement = document.createElement("button");
   buttonUpdateElement.textContent = "Update";
@@ -103,10 +115,11 @@ export async function editUserInterface(userDiv) {
   formEditUser.appendChild(labelLastNameElement);
   formEditUser.appendChild(labelAgeElement);
   formEditUser.appendChild(labelEmailElement);
-  formEditUser.appendChild(labelPasswordElement)
-  formEditUser.appendChild(labelCurrentEmailElement)
+  formEditUser.appendChild(labelPasswordElement);
+  formEditUser.appendChild(labelCurrentEmailElement);
+  formEditUser.appendChild(labelCurrentPasswordElement);
   formEditUser.appendChild(buttonUpdateElement);
-  formEditUser.appendChild(buttonReturn)
+  formEditUser.appendChild(buttonReturn);
 
   formEditUser.appendChild(messageEditUser);
   mainList.appendChild(formEditUser);
@@ -114,7 +127,6 @@ export async function editUserInterface(userDiv) {
   buttonReturn.addEventListener("click", () => {
     userDiv.classList.remove("hidden");
     formEditUser.classList.add("hidden");
-
   });
 
   formEditUser.addEventListener("submit", async (event) => {
@@ -129,7 +141,10 @@ export async function editUserInterface(userDiv) {
       messageEditUser.classList.remove("hidden");
       messageEditUser.textContent = "One of the fields is empty";
     } else {
-      if (inputCurrentEmailElement.value === userDiv.querySelector("#emailInfo").textContent) {
+      if (
+        inputCurrentEmailElement.value ===
+        userDiv.querySelector("#emailInfo").textContent
+      ) {
         const userData = {
           name: inputNameElement.value,
           lastName: inputLastNameElement.value,
@@ -137,22 +152,31 @@ export async function editUserInterface(userDiv) {
           email: inputEmailElement.value,
           password: inputPasswordElement.value,
           currentEmail: inputCurrentEmailElement.value,
+          currentPassword: inputCurrentPasswordElement.value,
         };
-        console.log(userData.password);
-        
+
         try {
-          const editedUser = await editUser(userData);
-          messageEditUser.classList.remove("hidden");
-          messageEditUser.textContent = "User edited correctly";
+          const verificationData = {
+            currentEmail: inputCurrentEmailElement.value,
+            currentPassword: inputCurrentPasswordElement.value,
+          };
+          console.log(verificationData.currentPassword)
+          const validUser = await validatePassword(verificationData);
+          if (validUser) {
+            const editedUser = await editUser(userData);
+            messageEditUser.classList.remove("hidden");
+            messageEditUser.textContent = "User edited correctly";
 
-          userDiv.querySelector("#infoName").textContent = editedUser.name;
-          userDiv.querySelector("#infoLastName").textContent = editedUser.lastName;
-          userDiv.querySelector("#infoAge").textContent = editedUser.age;
-          userDiv.querySelector("#emailInfo").textContent = editedUser.email;
+            userDiv.querySelector("#infoName").textContent = editedUser.name;
+            userDiv.querySelector("#infoLastName").textContent =
+              editedUser.lastName;
+            userDiv.querySelector("#infoAge").textContent = editedUser.age;
+            userDiv.querySelector("#emailInfo").textContent = editedUser.email;
 
-          userDiv.classList.remove("hidden");
-          formEditUser.classList.add("hidden");
-
+            userDiv.classList.remove("hidden");
+            formEditUser.classList.add("hidden");
+          } else {messageEditUser.classList.remove("hidden");
+        messageEditUser.textContent = "verification data incorrect";}
         } catch (error) {
           messageEditUser.textContent = "Error while updating user.";
           console.error("Error:", error);
