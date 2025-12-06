@@ -1,6 +1,11 @@
+import { loginInputs } from "../utils/addEventListener";
 import { moveanimation } from "../utils/movieAnimation";
+import { showData } from "../utils/showData";
 
 export function cardLogin(container) {
+  container.innerHTML =""
+
+
   const cardLogin = document.createElement("div");
   cardLogin.setAttribute("id", "login-card");
   cardLogin.className = "login-card visible";
@@ -18,6 +23,8 @@ export function cardLogin(container) {
 
   const form = document.createElement("form");
   form.setAttribute("id", "loginForm");
+
+ 
 
   const userLabel = document.createElement("label");
   const userInput = document.createElement("input");
@@ -51,7 +58,13 @@ export function cardLogin(container) {
   form.appendChild(passInput);
   form.appendChild(submitButton);
 
+  loginInputs(form);
+
   cardLogin.appendChild(form);
-  container.appendChild(cardLogin);
-  container.appendChild(divResponse);
+
+
+  container.replaceChildren(cardLogin, divResponse)
+  
+
+  
 }

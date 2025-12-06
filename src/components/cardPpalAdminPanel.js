@@ -2,6 +2,7 @@ import { moveAnimationEntrada } from "../utils/movieAnimation";
 import { getUsers } from "../api/apifetch";
 import { createUserList } from "./userLists";
 import { newUser } from "./newUser";
+import { logOutButton } from "../utils/logOutButton";
 
 export async function viewPpalAdminPanel(container, imgMove) {
   container.className = "appContainer";
@@ -10,6 +11,11 @@ export async function viewPpalAdminPanel(container, imgMove) {
   const dinoContainer = document.createElement("div");
   dinoContainer.className = "dinoContainer";
   dinoContainer.id = "dinoContainer";
+
+  
+  const logOutBtn = document.createElement("button");
+  logOutBtn.className = "logOutButtonDino";
+  logOutBtn.textContent ="Logout"
   ///////////////////////////AQUI METEMOS EL ARRAY DE USUARIOS EN MAIN CONTAINER
   const mainContainer = document.createElement("div");
   mainContainer.className = "mainContainer";
@@ -60,9 +66,14 @@ export async function viewPpalAdminPanel(container, imgMove) {
   mainContainer.appendChild(showUserList);
 
   moveAnimationEntrada(imgMove);
+  logOutButton(logOutBtn, container)
+  
   dinoContainer.appendChild(buttonNewUser);
 
+
   dinoContainer.appendChild(imgMove);
+      dinoContainer.appendChild(logOutBtn)
+
 
   container.appendChild(dinoContainer);
   container.appendChild(mainContainer);

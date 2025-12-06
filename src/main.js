@@ -23,7 +23,7 @@ console.log("FORMULARIO ENCONTRADO", form);
 
 
 // DAMOS VALORES A LOS INPUTS, E INTRODUCIMOS LA FUNCION GETDATA (PETICION FETCH)
-loginInputs(form);
+/*loginInputs(form);*/
 
 
 

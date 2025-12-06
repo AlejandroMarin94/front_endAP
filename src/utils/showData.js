@@ -21,7 +21,10 @@ export function showData(data) {
       moveanimation(imgMove);
 
       setTimeout(() => {
-        loginCard.remove();
+        
+         if (loginCard) {
+    loginCard.remove(); 
+  }
 
         if(data.userData.role ==="admin"){
 
