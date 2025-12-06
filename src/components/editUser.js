@@ -62,6 +62,14 @@ export async function editUserInterface(userDiv) {
   inputEmailElement.classList.add("editUserInput")
   labelEmailElement.appendChild(inputEmailElement);
 
+  const labelPasswordElement = document.createElement("label");
+  labelPasswordElement.setAttribute("id", "editUserElement")
+  labelPasswordElement.textContent="Contraseña: "
+  const inputPasswordElement = document.createElement("input");
+  inputPasswordElement.setAttribute("type", "password");
+  inputPasswordElement.setAttribute("placeholder", "password");
+  inputPasswordElement.classList.add("editUserInput")
+  labelPasswordElement.appendChild(inputPasswordElement);
 
   const labelCurrentEmailElement = document.createElement("label");
   labelCurrentEmailElement.setAttribute("id", "editUserElement")
@@ -95,6 +103,7 @@ export async function editUserInterface(userDiv) {
   formEditUser.appendChild(labelLastNameElement);
   formEditUser.appendChild(labelAgeElement);
   formEditUser.appendChild(labelEmailElement);
+  formEditUser.appendChild(labelPasswordElement)
   formEditUser.appendChild(labelCurrentEmailElement)
   formEditUser.appendChild(buttonUpdateElement);
   formEditUser.appendChild(buttonReturn)
@@ -114,7 +123,8 @@ export async function editUserInterface(userDiv) {
       inputCurrentEmailElement.value === "" ||
       inputNameElement.value === "" ||
       inputLastNameElement.value === "" ||
-      inputAgeElement.value === ""
+      inputAgeElement.value === "" ||
+      labelPasswordElement.value === ""
     ) {
       messageEditUser.classList.remove("hidden");
       messageEditUser.textContent = "One of the fields is empty";
@@ -125,9 +135,10 @@ export async function editUserInterface(userDiv) {
           lastName: inputLastNameElement.value,
           age: inputAgeElement.value,
           email: inputEmailElement.value,
+          password: inputPasswordElement.value,
           currentEmail: inputCurrentEmailElement.value,
         };
-        console.log(userData);
+        console.log(userData.password);
         
         try {
           const editedUser = await editUser(userData);
