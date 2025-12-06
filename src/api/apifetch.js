@@ -120,9 +120,12 @@ export async function validatePassword(data) {
     });
     if (!res.ok) {
       const errorResponse = await res.json();
-      throw new Error(`Fallo al realizar la peticion: ${errorResponse.message}`);
+      //throw new Error(`Fallo al realizar la peticion: ${errorResponse.message}`);
+      return errorResponse;
     }
     const response = await res.json();
     return response;
-  } catch (error) {console.log(error);}
+  } catch (error) {console.log(error);
+    throw error;
+  }
 }

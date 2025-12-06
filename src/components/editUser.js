@@ -162,7 +162,7 @@ export async function editUserInterface(userDiv) {
           };
           console.log(verificationData.currentPassword)
           const validUser = await validatePassword(verificationData);
-          if (validUser) {
+          if (validUser.status === "Success") {
             const editedUser = await editUser(userData);
             messageEditUser.classList.remove("hidden");
             messageEditUser.textContent = "User edited correctly";
@@ -176,7 +176,7 @@ export async function editUserInterface(userDiv) {
             userDiv.classList.remove("hidden");
             formEditUser.classList.add("hidden");
           } else {messageEditUser.classList.remove("hidden");
-        messageEditUser.textContent = "verification data incorrect";}
+        messageEditUser.textContent = validUser.message ;}
         } catch (error) {
           messageEditUser.textContent = "Error while updating user.";
           console.error("Error:", error);
