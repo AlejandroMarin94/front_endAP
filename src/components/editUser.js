@@ -11,6 +11,7 @@ export async function editUserInterface(userDiv) {
 
   const labelNameElement = document.createElement("label");
   labelNameElement.setAttribute("id", "editUserElement")
+  labelNameElement.textContent="Nombre: "
   const inputNameElement = document.createElement("input");
   inputNameElement.setAttribute("type", "text");
   inputNameElement.setAttribute(
@@ -23,6 +24,7 @@ export async function editUserInterface(userDiv) {
 
   const labelLastNameElement = document.createElement("label");
   labelLastNameElement.setAttribute("id", "editUserElement")
+  labelLastNameElement.textContent="Apellido: "
   const inputLastNameElement = document.createElement("input");
   inputLastNameElement.setAttribute("type", "text");
   inputLastNameElement.setAttribute(
@@ -35,6 +37,7 @@ export async function editUserInterface(userDiv) {
 
   const labelAgeElement = document.createElement("label");
   labelAgeElement.setAttribute("id", "editUserElement")
+  labelAgeElement.textContent="Edad: "
   const inputAgeElement = document.createElement("input");
   inputAgeElement.setAttribute("type", "number");
   inputAgeElement.setAttribute(
@@ -48,6 +51,7 @@ export async function editUserInterface(userDiv) {
   
   const labelEmailElement = document.createElement("label");
   labelEmailElement.setAttribute("id", "editUserElement")
+  labelEmailElement.textContent="Email: "
   const inputEmailElement = document.createElement("input");
   inputEmailElement.setAttribute("type", "email");
   inputEmailElement.setAttribute(
@@ -61,6 +65,7 @@ export async function editUserInterface(userDiv) {
 
   const labelCurrentEmailElement = document.createElement("label");
   labelCurrentEmailElement.setAttribute("id", "editUserElement")
+  labelCurrentEmailElement.textContent="Correo de verificación: "
   const inputCurrentEmailElement = document.createElement("input");
   inputCurrentEmailElement.setAttribute("type", "email");
   inputCurrentEmailElement.setAttribute("value", "");
@@ -83,6 +88,8 @@ export async function editUserInterface(userDiv) {
 
   const messageEditUser = document.createElement("div");
   messageEditUser.setAttribute("id", "messageEditUser");
+  messageEditUser.classList.add("messageEditUser");
+  messageEditUser.classList.add("hidden");
 
   formEditUser.appendChild(labelNameElement);
   formEditUser.appendChild(labelLastNameElement);
@@ -104,11 +111,12 @@ export async function editUserInterface(userDiv) {
   formEditUser.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (
-      inputCurrentEmailElement.value === "" &&
-      inputNameElement.value === "" &&
-      inputLastNameElement.value === "" &&
+      inputCurrentEmailElement.value === "" ||
+      inputNameElement.value === "" ||
+      inputLastNameElement.value === "" ||
       inputAgeElement.value === ""
     ) {
+      messageEditUser.classList.remove("hidden");
       messageEditUser.textContent = "One of the fields is empty";
     } else {
       if (inputCurrentEmailElement.value === userDiv.querySelector("#emailInfo").textContent) {
@@ -123,6 +131,7 @@ export async function editUserInterface(userDiv) {
         
         try {
           const editedUser = await editUser(userData);
+          messageEditUser.classList.remove("hidden");
           messageEditUser.textContent = "User edited correctly";
 
           userDiv.querySelector("#infoName").textContent = editedUser.name;
@@ -138,6 +147,7 @@ export async function editUserInterface(userDiv) {
           console.error("Error:", error);
         }
       } else {
+        messageEditUser.classList.remove("hidden");
         messageEditUser.textContent = "Current email is not correct";
       }
     }

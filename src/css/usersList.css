@@ -173,8 +173,18 @@
 .editUserInput {
   width: 80%;
   height: 30px;
+  border: 1px solid rgb(0, 0, 0);
+  border-radius: 15px;
 }
 
 .editUserButton {
   width:90%;
+}
+
+.messageEditUser {
+  font-size: 30px;
+  border: 3px solid rgb(174, 206, 173);
+  border-radius: 15px;
+  padding: 10px;
+  margin:10px;
 }
