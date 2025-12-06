@@ -88,6 +88,8 @@
   pointer-events: all;
   justify-content: center;
   align-items: center;
+  height: 3rem;
+
 }
 
 .button:hover{
