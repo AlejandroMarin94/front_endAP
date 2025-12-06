@@ -15,6 +15,8 @@ export function logOutButton(button, container){
 
         container.innerHTML = "";
         container.className = "";
+
+        
         cardLogin(container)
         
      
