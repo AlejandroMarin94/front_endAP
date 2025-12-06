@@ -118,7 +118,10 @@ export async function validatePassword(data) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data),
     });
-    if (!res.ok) throw new Error("Fallo al realizar la peticion");
+    if (!res.ok) {
+      const errorResponse = await res.json();
+      throw new Error(`Fallo al realizar la peticion: ${errorResponse.message}`);
+    }
     const response = await res.json();
     return response;
   } catch (error) {console.log(error);}
