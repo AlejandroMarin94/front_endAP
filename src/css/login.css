@@ -155,6 +155,7 @@ button {
   display: none;
 }
 
-
-
-
+#response .failed,
+#response .success {
+  max-width: 300px     
+}
