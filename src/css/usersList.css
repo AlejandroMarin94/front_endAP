@@ -1,0 +1,194 @@
+/*Muy feo, aplica a todo*/
+.main{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 70vw;
+    height: 90vh;
+    transform: translate(-50%, -50%);
+}
+
+.dinoDiv{
+  height: 400px;
+}
+
+/*Contiene el grid*/
+.userListMain{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/*Grid en sí*/
+.userListDivReference{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) 50px;
+  border: 1px solid black;
+  justify-items: center;
+  align-items: center;
+  height: 100px;
+  gap: 10px;
+}
+
+.userListDiv{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) 50px;
+  justify-items: center;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid black;
+  pointer-events: none;
+  height: 100px;
+}
+
+.userListDiv1{
+  background-color: #acf7c9;
+}
+
+.userListDiv2{
+  background-color: #91f1b6;
+}
+/*
+.userListDiv3{
+  background-color: #78eebd;
+}*/
+
+/*nombre, edad y correo electronico*/
+.userListDivReference{
+  background-color: #91f1b6;
+}
+
+.referenceElement{
+  display: flex;
+  width: 250px;
+  font-size: 30px;
+  justify-content: center;
+  align-items: center;
+}
+
+/*Datos de los usuarios*/
+.listElement{
+  justify-content: center;
+  align-items: center;
+  font-size: 18px;
+}
+
+.fullName{
+  align-self: left;
+}
+
+.button{
+  display: flex;
+  flex-direction: column;
+  width: 30px;
+  height: 30px;
+  margin: 0;
+  align-self: center;
+  border-radius: 50%;
+  pointer-events: all;
+  justify-content: center;
+  align-items: center;
+
+  height: 3rem;
+
+  background-color: white;
+
+}
+
+.button:hover{
+  cursor: pointer;
+}
+
+/*Detalles*/
+.detailInfo{
+  background-color: #78eebd;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) 50px 100px 50px 50px;
+  justify-items: center;
+  align-items: center;
+  padding: 30px;
+}
+
+.detailInfo .listElement{
+  font-size: 30px;
+  font-weight: 700;
+}
+
+
+.hidden{
+  display: none;
+}
+
+.img{
+  opacity: 0.5;
+  width: 20px;
+  height: 20px;
+  align-self: center;
+  
+}
+
+.profilePicture {
+  background-color: aliceblue;
+  width: 80px;
+  height: 80px;
+}
+
+.confirmDelete {
+  background-color: rgb(240, 129, 129);
+  width: 500px;
+  margin: auto;
+}
+
+.eliminationWarning {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+}
+
+.eliminationText {
+  margin-left: 10px;
+}
+
+#yesConfirm {
+  border-color: black;
+  margin: 10px;
+}
+
+#noConfirm {
+  border-color: black;
+  margin: 10px;
+}
+
+.formEditUser {
+  display: flex;
+  flex-direction: column;
+  width: auto;
+  border: 5px solid rgb(28, 100, 44);
+  border-radius: 10%;
+  align-items: center;
+}
+
+#editUserElement{
+  width: 100%;
+  padding: 10px;
+}
+
+.editUserInput {
+  width: 80%;
+  height: 30px;
+  border: 1px solid rgb(0, 0, 0);
+  border-radius: 15px;
+}
+
+.editUserButton {
+  width:90%;
+}
+
+.messageEditUser {
+  font-size: 30px;
+  border: 3px solid rgb(174, 206, 173);
+  border-radius: 15px;
+  padding: 10px;
+  margin:10px;
+}

@@ -1,0 +1,21 @@
+
+
+:root{
+    --color-primary: #2E7D32; /* color primario botones, links...*/
+    --color-secondary: #A8D5BA; /* Secundario fondos para complementar*/
+    --color-bg: #fbfaf9; /* fondo principal del body*/
+    --color-text: #212121; /* Texto ppal */
+    --color-text-secondary: #616161; /* Texto secundario */
+
+    --font-main: 'Inter', sans-serif;  /* texto principal */
+    --font-heading: 'Poppins', sans-serif; /* Titulos,e ncabezadps, lo mas llamativo */
+    
+
+
+    
+
+
+
+    
+
+}

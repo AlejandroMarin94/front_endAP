@@ -1,0 +1,161 @@
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: var(--color-bg);
+}
+
+
+#app {
+
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+
+
+.login-card {
+  background-color: #A8D5BA;
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
+}
+
+
+
+#loginForm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 20rem;
+  height: 20rem;
+}
+
+
+
+
+#username,
+#password {
+  border-radius: 30px;
+  height: 4rem;
+  padding-left: 2rem;
+  font-family: var(--font-main);
+  font-size: 1rem;
+ 
+}
+
+#response{
+  margin-top: 1rem;
+  font-family: var(--font-main);
+  font-size: 1rem;
+  
+
+
+  
+}
+
+
+.divImg {
+  height: 200px;
+  width: 300px;
+  overflow: hidden;
+}
+
+.login-image {
+  height: 8rem;
+}
+
+
+
+/* boton del login */
+button {
+  border-radius: 30px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: var(--font-main);
+  background-color: var(--color-primary);
+  color: #fff;
+  cursor: pointer;
+  transition: border-color 0.25s;
+  margin-bottom: 1rem;
+  height: 3rem;
+ 
+
+
+
+
+
+}
+
+
+
+/* IMAGEN DEL DINOSAURIO CON EL MOVIMIENTO SALIENDO DE LA CAR DEL LOGIN */
+
+@keyframes moverDino {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(200px);
+  }
+}
+
+.desplazar {
+  animation: moverDino 1.5s ease-out forwards;
+  animation-iteration-count: 1;
+}
+
+/* IMAGEN DEL DINOSAURIO ENTRANDO AL PANEL ADMIN PARA MOSTRAR LOS USUARIOS*/
+@keyframes entrarDesdeIzquierda {
+  0% {
+    transform: translateX(-300px);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.entrar {
+  animation: entrarDesdeIzquierda 1.5s ease-out forwards;
+
+}
+
+
+  
+
+.mainContainer{
+  height: 300px;
+
+}
+
+.appContainer{
+  height: 100vh;
+
+}
+
+
+.dinoContainer{
+  display: flex;
+  flex-direction: row;
+  gap: 15rem;
+}
+
+
+.hidden {
+  display: none;
+}
+
+#response .failed,
+#response .success {
+  max-width: 300px     
+}

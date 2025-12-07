@@ -1,0 +1,41 @@
+#formNewUser {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    align-items: center;
+    border: 0.5rem solid var(--color-secondary);
+    border-radius: 1rem;
+    padding: 1rem;
+}
+
+
+
+
+
+#formNewUser label {
+    display: flex;
+    flex-direction: column;
+}
+
+#formNewUser input {
+    padding: 1rem 0.5rem 0.5rem;
+
+
+}
+
+#formNewUser button {
+    grid-column: span 2;
+    justify-self: center;
+}
+
+.buttonCreateUser {
+    margin-top: 1rem
+}
+
+#messageCreateUser{
+    font-size: large;
+    font-family: var(--font-heading);
+    margin-top: 1rem;
+    
+
+}
