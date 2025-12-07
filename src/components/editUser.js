@@ -159,16 +159,6 @@ export async function editUserInterface(userDiv) {
 
   buttonUpdateElement.addEventListener("click", async (event) => {
     event.preventDefault();
-    if (
-      inputCurrentEmailElement.value === "" ||
-      inputNameElement.value === "" ||
-      inputLastNameElement.value === "" ||
-      inputAgeElement.value === "" ||
-      labelPasswordElement.value === ""
-    ) {
-      messageEditUser.classList.remove("hidden");
-      messageEditUser.textContent = "One of the fields is empty";
-    } else {
       if (
         inputCurrentEmailElement.value ===
         userDiv.querySelector("#emailInfo").textContent
@@ -219,5 +209,5 @@ export async function editUserInterface(userDiv) {
         messageEditUser.textContent = "Current email is not correct";
       }
     }
-  });
+  );
 }
