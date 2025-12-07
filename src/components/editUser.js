@@ -63,7 +63,7 @@ export async function editUserInterface(userDiv) {
 
   const labelPasswordElement = document.createElement("label");
   labelPasswordElement.setAttribute("id", "editUserElement");
-  labelPasswordElement.textContent = "Contraseña: ";
+  labelPasswordElement.textContent = "Contraseña nueva: ";
   const inputPasswordElement = document.createElement("input");
   inputPasswordElement.setAttribute("type", "password");
   inputPasswordElement.setAttribute("placeholder", "password");
@@ -105,23 +105,27 @@ export async function editUserInterface(userDiv) {
   inputCurrentEmailElement.setAttribute("value", "");
   inputCurrentEmailElement.setAttribute(
     "placeholder",
-    "Introduce your old email for verification"
+    "Introduce your email for verification"
   );
+  inputCurrentEmailElement.setAttribute("required", "true");
   inputCurrentEmailElement.classList.add("editUserInput");
   labelCurrentEmailElement.appendChild(inputCurrentEmailElement);
+  labelCurrentEmailElement.innerHTML += " <span style='color: red;'>*</span>"
 
   const labelCurrentPasswordElement = document.createElement("label");
   labelCurrentPasswordElement.setAttribute("id", "editUserElement");
-  labelCurrentPasswordElement.textContent = "Contraseña antigua: ";
+  labelCurrentPasswordElement.textContent = "Contraseña actual: ";
   const inputCurrentPasswordElement = document.createElement("input");
   inputCurrentPasswordElement.setAttribute("type", "password");
   inputCurrentPasswordElement.setAttribute("value", "");
   inputCurrentPasswordElement.setAttribute(
     "placeholder",
-    "Introduce your old password for verification"
+    "Introduce your password for verification"
   );
+  inputCurrentPasswordElement.setAttribute("required", "true");
   inputCurrentPasswordElement.classList.add("editUserInput");
   labelCurrentPasswordElement.appendChild(inputCurrentPasswordElement);
+  labelCurrentPasswordElement.innerHTML += " <span style='color: red;'>*</span>"
 
   const buttonUpdateElement = document.createElement("button");
   buttonUpdateElement.textContent = "Update";
