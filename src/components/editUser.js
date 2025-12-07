@@ -96,6 +96,12 @@ export async function editUserInterface(userDiv) {
     }
   });
 
+  const createAsterisk = () => {
+    const asterisk = document.createElement("span");
+    asterisk.textContent = " *";
+    asterisk.style.color = "red";
+    return asterisk;
+  };
 
   const labelCurrentEmailElement = document.createElement("label");
   labelCurrentEmailElement.setAttribute("id", "editUserElement");
@@ -107,10 +113,12 @@ export async function editUserInterface(userDiv) {
     "placeholder",
     "Introduce your email for verification"
   );
-  inputCurrentEmailElement.setAttribute("required", "true");
+  //inputCurrentEmailElement.setAttribute("required", "true");
   inputCurrentEmailElement.classList.add("editUserInput");
+  labelCurrentEmailElement.appendChild(createAsterisk());
   labelCurrentEmailElement.appendChild(inputCurrentEmailElement);
-  labelCurrentEmailElement.innerHTML += " <span style='color: red;'>*</span>"
+  
+  
 
   const labelCurrentPasswordElement = document.createElement("label");
   labelCurrentPasswordElement.setAttribute("id", "editUserElement");
@@ -122,10 +130,12 @@ export async function editUserInterface(userDiv) {
     "placeholder",
     "Introduce your password for verification"
   );
-  inputCurrentPasswordElement.setAttribute("required", "true");
+  //inputCurrentPasswordElement.setAttribute("required", "true");
   inputCurrentPasswordElement.classList.add("editUserInput");
+  labelCurrentPasswordElement.appendChild(createAsterisk());
   labelCurrentPasswordElement.appendChild(inputCurrentPasswordElement);
-  labelCurrentPasswordElement.innerHTML += " <span style='color: red;'>*</span>"
+  
+  
 
   const buttonUpdateElement = document.createElement("button");
   buttonUpdateElement.textContent = "Update";
@@ -160,6 +170,9 @@ export async function editUserInterface(userDiv) {
     userDiv.classList.remove("hidden");
     formEditUser.classList.add("hidden");
   });
+  
+  console.log(inputCurrentEmailElement.value)
+  console.log(inputCurrentPasswordElement.value)
 
   buttonUpdateElement.addEventListener("click", async (event) => {
     event.preventDefault();
@@ -178,6 +191,7 @@ export async function editUserInterface(userDiv) {
           currentPassword: inputCurrentPasswordElement.value,
           isActive: isActive
         };
+        
         console.log("activación: "+userData.isActive)
         try {
           const verificationData = {
