@@ -129,3 +129,4 @@ export async function validatePassword(data) {
     throw error;
   }
 }
+
