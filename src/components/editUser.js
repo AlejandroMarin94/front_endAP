@@ -50,7 +50,7 @@ export async function editUserInterface(userDiv) {
 
   const labelEmailElement = document.createElement("label");
   labelEmailElement.setAttribute("id", "editUserElement");
-  labelEmailElement.textContent = "Email: ";
+  labelEmailElement.textContent = "Nuevo email: ";
   const inputEmailElement = document.createElement("input");
   inputEmailElement.setAttribute("type", "email");
   inputEmailElement.setAttribute(
